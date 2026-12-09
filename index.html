@@ -2,7 +2,7 @@
 .content-kana{font-size:clamp(2rem,8vw,4rem)}
 .hero{background:radial-gradient(ellipse at 86% 30%,color-mix(in srgb,var(--world-color,#577875) 50%,transparent),transparent 58%),linear-gradient(130deg,#203b3a,#172c36)}
 
-/* KanaQuest V1.1 App Experience Foundation */
+/* KanaQuest V1.2 Advanced Learning Engine */
 :root{--bg:#151b29;--surface:#20293b;--surface2:#2b364b;--line:#45516a;--text:#f7f2eb;--muted:#c0c9d9;--accent:#9ee0c3;--accentText:#10261e;--gold:#f2cc83;--pink:#efb3cd;--danger:#ffb6b3;--shadow:0 6px 16px #0002;line-height:1.45}
 html[data-theme=light]{--bg:#f4f2ee;--surface:#fffdf9;--surface2:#ecebf2;--line:#b8bdca;--text:#232b3d;--muted:#526078;--accent:#235f4e;--accentText:#fff;--gold:#80571c;--pink:#974364;--danger:#a42c32}
 body{background:var(--bg)}header{gap:7px;padding-left:max(12px,calc((100vw - 1000px)/2));padding-right:max(12px,calc((100vw - 1000px)/2));background:var(--bg)}.brand{gap:7px;min-width:0}.logo{flex:none;width:34px;height:34px;font-size:1.35rem}.brand small{font-size:.64rem;white-space:nowrap}.header-right{gap:4px}.hud{min-height:44px;padding:5px 8px;font-size:.78rem;background:var(--surface);font-variant-numeric:tabular-nums}.gear{width:44px;display:grid;place-items:center;padding:0}.hud.coin{color:var(--gold)}main{padding-top:18px}nav{background:var(--surface);padding-top:5px}nav button{min-height:56px;gap:4px;align-content:center;font-size:.72rem}nav button span{font-size:inherit;line-height:1.15}nav button[aria-current]{background:var(--surface2);color:var(--accent);box-shadow:inset 0 3px var(--accent)}
@@ -13,7 +13,7 @@ body{background:var(--bg)}header{gap:7px;padding-left:max(12px,calc((100vw - 100
 @media(min-width:700px){.daily-hero{padding:28px;min-height:245px}.daily-copy{max-width:56%}.daily-art{width:36%}.daily-art span:nth-child(1){font-size:6rem}.daily-art span:nth-child(2){font-size:4rem}.daily-art span:nth-child(3){font-size:3rem}.hero-compact{min-height:200px}.quickgrid{gap:14px}.hero-links{max-width:540px}.mission-card{padding:20px}.world{margin:0 -18px 8px}.worldcard{padding:0 18px 10px}}
 </style><title>KanaQuest</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><script>(()=>{ "use strict"; const M=Object.create(null);
 M['config']=(()=>{
-const VERSION=1;
+const VERSION=1, RELEASE="1.2";
 const MIN=60000, DAY=86400000;
 const CFG={intervals:[10*MIN,DAY,3*DAY,7*DAY,14*DAY,30*DAY,60*DAY], xp:{kana:5,review:3,word:5,sentence:8,lesson:20,master:15,grammar:5}, coins:{start:20,lesson:12,review:5,master:2,level:10}, rarities:['Common','Uncommon','Rare','Epic','Legendary','Mythic'], eggs:[{id:'starter',name:'Startersei',level:2,price:40,need:50,rates:[65,30,5,0,0,0]},{id:'magic',name:'Magisch ei',level:10,price:150,need:100,rates:[0,45,35,17,3,0]},{id:'mythic',name:'Mythisch ei',level:20,price:400,need:150,rates:[0,0,45,35,17,3]}]};
 const levelCost=l=>100+25*(l-1);
@@ -22,16 +22,16 @@ const dayKey=(t=Date.now())=>{const d=new Date(t);return `${d.getFullYear()}-${S
 const weekKey=(t=Date.now())=>{const d=new Date(t);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(+d)};
 const uid=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-return {CFG,DAY,MIN,VERSION,dayKey,levelInfo,uid,weekKey};
+return {CFG,DAY,MIN,VERSION,RELEASE,dayKey,levelInfo,uid,weekKey};
 })();
 M['kana']=(()=>{
 const base=[['Klinkers','あいうえお','a i u e o'],['K-rij','かきくけこ','ka ki ku ke ko'],['S-rij','さしすせそ','sa shi su se so'],['T-rij','たちつてと','ta chi tsu te to'],['N-rij','なにぬねの','na ni nu ne no'],['H-rij','はひふへほ','ha hi fu he ho'],['M-rij','まみむめも','ma mi mu me mo'],['Y-rij','やゆよ','ya yu yo'],['R-rij','らりるれろ','ra ri ru re ro'],['W-rij en n','わをん','wa wo n']];
 const voiced=[['G-rij','がぎぐげご','ga gi gu ge go'],['Z-rij','ざじずぜぞ','za ji zu ze zo'],['D-rij','だぢづでど','da ji zu de do'],['B-rij','ばびぶべぼ','ba bi bu be bo'],['P-rij','ぱぴぷぺぽ','pa pi pu pe po']];
 const combos=[['K','き','ky'],['S','し','sh'],['T','ち','ch'],['N','に','ny'],['H','ひ','hy'],['M','み','my'],['R','り','ry'],['G','ぎ','gy'],['J','じ','j'],['B','び','by'],['P','ぴ','py']];
-const extra=[['ティ','ti'],['ディ','di'],['トゥ','tu'],['ドゥ','du'],['ファ','fa'],['フィ','fi'],['フェ','fe'],['フォ','fo'],['ウィ','wi'],['ウェ','we'],['ウォ','wo'],['シェ','she'],['ジェ','je'],['チェ','che'],['ツァ','tsa'],['ツィ','tsi'],['ツェ','tse'],['ツォ','tso'],['ヴ','vu'],['ヴァ','va'],['ヴィ','vi'],['ヴェ','ve'],['ヴォ','vo'],['イェ','ye'],['テュ','tyu'],['デュ','dyu'],['フュ','fyu'],['スィ','si'],['ズィ','zi']];
+const extra=[['ティ','ti'],['ディ','di'],['トゥ','tu'],['ドゥ','du'],['ファ','fa'],['フィ','fi'],['フェ','fe'],['フォ','fo'],['ウィ','wi'],['ウェ','we'],['ウォ','wo'],['シェ','she'],['ジェ','je'],['チェ','che'],['ツァ','tsa'],['ツィ','tsi'],['ツェ','tse'],['ツォ','tso'],['ヴ','vu'],['ヴァ','va'],['ヴィ','vi'],['ヴェ','ve'],['ヴォ','vo'],['イェ','ye'],['テュ','tyu'],['デュ','dyu'],['フュ','fyu'],['スィ','si'],['ズィ','zi'],['クァ','kwa'],['クィ','kwi'],['クェ','kwe'],['クォ','kwo'],['グァ','gwa'],['キェ','kye'],['ギェ','gye'],['ニェ','nye'],['ヒェ','hye'],['ビェ','bye'],['ピェ','pye'],['ミェ','mye'],['リェ','rye']];
 const kata=s=>[...s].map(c=>String.fromCharCode(c.charCodeAt(0)+96)).join('');
 const alt={shi:['si'],chi:['ti'],tsu:['tu'],fu:['hu'],ji:['zi'],wo:['o'],sha:['sya'],shu:['syu'],sho:['syo'],cha:['tya','cya'],chu:['tyu','cyu'],cho:['tyo','cyo'],ja:['zya','jya'],ju:['zyu','jyu'],jo:['zyo','jyo']};
-const hints={'あ':'Lijkt op een lus met een kruisende lijn.','き':'Let op de twee bovenste horizontale strepen.','さ':'Vergelijk met ち: de onderste boog verschilt.','ち':'Vergelijk met さ: de boog loopt naar rechts.','シ':'De korte strepen liggen meer horizontaal; de lange lijn loopt omhoog.','ツ':'De korte strepen staan meer verticaal; de lange lijn loopt omlaag.','ソ':'De lange lijn loopt van boven naar beneden.','ン':'De lange lijn loopt van linksonder naar rechtsboven.'};
+const hints={'あ':'Lijkt op een lus met een kruisende lijn.','き':'Let op de twee bovenste horizontale strepen.','さ':'Vergelijk met ち: さ heeft onderaan een aparte gebogen streek.','ち':'Vergelijk met さ: ち heeft onderaan een ronde boog die aan de hoofdstreep vastzit.','シ':'De korte strepen liggen meer horizontaal; de lange lijn loopt omhoog.','ツ':'De korte strepen staan meer verticaal; de lange lijn loopt omlaag.','ソ':'De lange lijn loopt van boven naar beneden.','ン':'De lange lijn loopt van linksonder naar rechtsboven.'};
 const notes={a:'a als in kat, kort',i:'ie als in fiets, kort',u:'oe, met weinig lipronding',e:'e als in bed',o:'o zonder tweeklank',r:'Japanse r: een korte tongtik',shi:'ongeveer sjie',chi:'ongeveer tjie',tsu:'ts + Japanse u',fu:'zachte f met beide lippen',n:'nasale klank; past zich aan volgende klank aan',wo:'in modern Japans meestal o',ji:'ongeveer djie',zu:'ongeveer zoe'};
 const KANA=[],LESSONS=[];
 function make(script,group,entries,kind,world){let id=`${script}-${LESSONS.filter(l=>l.script===script).length+1}`; const tokens=entries.map(([char,romaji,custom])=>{let k={id:`${script}:${char}`,script,char,romaji,kind,lesson:id,aliases:custom??(kind==='foreign'?[]:alt[romaji]??[]),hint:hints[char]??'',pronunciation:kind==='small'?'Kleine versie; maakt een combinatie met een voorafgaand teken.':kind==='special'?(romaji==='sokuon'?'Korte stop; verdubbelt meestal de volgende medeklinker.':'Verlengt de voorafgaande klinker één mora.'):notes[romaji]??(romaji.startsWith('r')?'korte Japanse r + klinker':romaji),requires:[]};if(kind==='yoon'||kind==='foreign')k.requires=[...char].filter(c=>c!==char).map(c=>`${script}:${c}`);KANA.push(k);return k.id});LESSONS.push({id,script,title:group,tokens,world});}
@@ -42,9 +42,9 @@ const unvoice=s=>s.normalize('NFD').replace(/[\u3099\u309a]/g,'').normalize('NFC
 for(const k of KANA){if(k.kind==='voiced')k.requires=[`${k.script}:${unvoice(k.char)}`];if(k.kind==='foreign'&&k.char==='ヴ')k.requires=['k:ウ'];}
 const BY_KANA=Object.fromEntries(KANA.map(k=>[k.id,k]));
 const RULES=[{id:'sokuon',title:'Kleine っ / ッ',text:'Een kleine tsu geeft meestal een korte stop vóór de volgende medeklinker. Schrijf die dubbel in romaji: きって = kitte.',q:'Hoe schrijf je きって in romaji?',a:'kitte',aliases:[],requires:['h:っ','h:き','h:て']},{id:'longH',title:'Lange klinkers in hiragana',text:'Een lange klinker duurt twee morae. おう klinkt vaak als een lange o, えい vaak als een lange e. Er zijn ook spellingen als おお en いい. Behoud de kana-spelling bij het typen.',q:'Hoe schrijf je おおきい kana-getrouw in romaji?',a:'ookii',aliases:['ōkii'],requires:['h:お','h:き','h:い']},{id:'longK',title:'Lange klinkers in katakana',text:'De streep ー verlengt de voorafgaande klinker: コーヒー = koohii (kōhī).',q:'Hoe schrijf je コーヒー in romaji?',a:'koohii',aliases:['kōhī'],requires:['k:コ','k:ヒ','k:ー']},{id:'yoon',title:'Yōon',text:'Een kleine ゃ, ゅ of ょ vormt samen met een i-rij teken één mora: きゃ = kya. De grote や is een aparte klank.',q:'Hoe lees je きゃ?',a:'kya',aliases:[],requires:['h:きゃ']},{id:'foreign',title:'Katakana voor leenwoorden',text:'Kleine klinkers kunnen een nieuwe klankcombinatie maken: ファ = fa, ティ = ti.',q:'Hoe lees je ファ?',a:'fa',aliases:[],requires:['k:ファ']},{id:'particleHa',title:'は als partikel',text:'は markeert het gespreksonderwerp en wordt dan wa uitgesproken. Als gewoon teken lees je ha.',q:'Hoe lees je het partikel は?',a:'wa',aliases:[],requires:['h:は']},{id:'particleWo',title:'を als partikel',text:'を markeert meestal het lijdend voorwerp en klinkt in modern Japans als o.',q:'Hoe klinkt het partikel を?',a:'o',aliases:['wo'],requires:['h:を']},{id:'particleHe',title:'へ als partikel',text:'へ geeft een richting aan en wordt als partikel e uitgesproken.',q:'Hoe lees je het partikel へ?',a:'e',aliases:[],requires:['h:へ']}];
-const GRAMMAR=[['desu','です: beleefde vaststelling','です maakt een naamwoordelijke of beschrijvende uitspraak beleefd.','ねこです。','desu'],['topic','は: onderwerp','は markeert het gespreksonderwerp. Uitspraak: wa.','わたしは','wa'],['ga','が: onderwerp','が markeert vaak het grammaticale onderwerp of nieuwe informatie.','ねこが','ga'],['wo','を: lijdend voorwerp','を markeert het object van een handeling. Uitspraak: o.','みずを','o'],['no','の: bezit','A の B betekent B van A of B dat bij A hoort.','わたしの','no'],['ni','に: bestemming/tijd','に kan bestemming, tijd of locatie van bestaan markeren.','がっこうに','ni'],['masu','ます: beleefde werkwoorden','De ます-vorm is beleefd en niet-verleden.','のみます','masu'],['negative','Ontkenningen','じゃないです ontkent een naamwoord; ません ontkent een beleefd werkwoord.','のみません','masen'],['question','か: vragen','か aan het eind maakt een beleefde vraag.','ですか','ka'],['order','Woordvolgorde','Het gezegde staat doorgaans achteraan; partikels geven functies aan.','みずをのみます','masu'],['like','すき: iets leuk vinden','Het object van voorkeur staat vaak met が; すきです is beleefd.','ねこがすきです','ga'],['he','へ: richting','へ klinkt als e en geeft richting aan.','がっこうへ','e'],['greeting','Vaste uitdrukkingen','Begroetingen zijn vaste uitdrukkingen; gebruik ze als geheel.','おはようございます','ohayougozaimasu'],['de','で: plaats van handeling','で markeert onder meer de plek waar een handeling plaatsvindt.','いえで','de']].map(([id,title,text,example,a])=>({id,title,text,example,a,q:id==='order'?'Welke beleefde uitgang staat aan het einde van のみます?':id==='greeting'?'Schrijf おはようございます in romaji.':id==='like'?'Welk partikel staat vaak vóór すきです?':`Welke klank of uitgang leer je hier? (${title.split(':')[0]})`}));
-const grammarQuestions={desu:[['Vul aan: ねこ ___。 (Het is een kat.)','desu'],['Welk beleefd woord sluit これは ほん ___ af?','desu']],topic:[['Vul in romaji aan: わたし ___ がくせいです。','wa'],['Welk partikel markeert het gespreksonderwerp? (uitspraak)','wa']],ga:[['Vul aan: ねこ ___ すきです。','ga'],['Welk partikel markeert wat je leuk vindt in いぬ ___ すきです?','ga']],wo:[['Vul aan: みず ___ のみます。 (uitspraak)','o',['wo']],['Welk partikel markeert het lijdend voorwerp? (uitspraak)','o',['wo']]],no:[['Vul aan: わたし ___ ほん (mijn boek).','no'],['Vul aan: にほん ___ くるま (Japanse auto).','no']],ni:[['Vul aan: がっこう ___ いきます。','ni',['he','e']],['Vul aan: しちじ ___ おきます。 (Ik sta om zeven uur op.)','ni']],masu:[['Welke beleefde uitgang staat in のみ___?','masu'],['Vul aan: たべ___ (beleefde tegenwoordige tijd).','masu']],negative:[['Vul aan: のみ___ (ik drink niet, beleefd).','masen'],['Vul aan: たべ___ (ik eet niet, beleefd).','masen']],question:[['Vul aan: ねこです ___。 (Is het een kat?)','ka'],['Welk partikel maakt een beleefde zin tot een vraag?','ka']],order:[['Wat staat normaal aan het einde: onderwerp, object of gezegde?','gezegde',['werkwoord']],['Vul aan: みずを のみ___。','masu']],like:[['Vul aan: ねこ ___ すきです。','ga'],['Vul aan: すき ___。 (beleefd)','desu']],he:[['Hoe spreek je het richtingpartikel へ uit?','e'],['Vul aan met へ in romaji: がっこう ___ いきます。','e']],greeting:[['Hoe zeg je beleefd goedemorgen in romaji?','ohayougozaimasu'],['Hoe zeg je hartelijk bedankt in romaji?','arigatougozaimasu']],de:[['Vul aan: いえ ___ たべます。 (Ik eet thuis.)','de'],['Welk partikel markeert de plaats van een handeling?','de']]};
-for(const g of GRAMMAR){g.questions=grammarQuestions[g.id].map(([q,a,aliases])=>({q,a,aliases}));Object.assign(g,g.questions[0]);}
+const GRAMMAR=[['desu','です: beleefde vaststelling','です maakt een naamwoordelijke of beschrijvende uitspraak beleefd. Bij een い-bijvoeglijk naamwoord voeg je です toe; het is geen zelfstandig werkwoord voor bestaan.','ねこです。','desu'],['topic','は: onderwerp','は markeert het gespreksonderwerp of een contrast, niet noodzakelijk het grammaticale onderwerp. Uitspraak: wa.','わたしは','wa'],['ga','が: onderwerp','が markeert vaak het grammaticale onderwerp of nieuwe informatie.','ねこが','ga'],['wo','を: lijdend voorwerp','を markeert het object van een handeling. Uitspraak: o.','みずを','o'],['no','の: bezit','A の B betekent B van A of B dat bij A hoort.','わたしの','no'],['ni','に: bestemming/tijd','に kan bestemming, een specifiek tijdstip of de locatie van bestaan markeren. へ drukt richting uit; で markeert de plaats van een handeling.','がっこうに','ni'],['masu','ます: beleefde werkwoorden','De ます-vorm is beleefd en niet-verleden.','のみます','masu'],['negative','Ontkenningen','じゃないです of ではありません ontkent een naamwoord of な-bijvoeglijk naamwoord; ません ontkent een beleefd niet-verleden werkwoord. い-bijvoeglijke naamwoorden gebruiken ～くないです.','のみません','masen'],['question','か: vragen','か aan het eind maakt een beleefde vraag.','ですか','ka'],['order','Woordvolgorde','Het gezegde staat doorgaans achteraan; partikels geven functies aan.','みずをのみます','masu'],['like','すき: iets leuk vinden','Het object van voorkeur staat vaak met が; すきです is beleefd.','ねこがすきです','ga'],['he','へ: richting','へ klinkt als e en geeft richting aan.','がっこうへ','e'],['greeting','Vaste uitdrukkingen','Begroetingen zijn vaste uitdrukkingen; gebruik ze als geheel.','おはようございます','ohayougozaimasu'],['de','で: plaats van handeling','で markeert onder meer de plek waar een handeling plaatsvindt.','いえで','de']].map(([id,title,text,example,a])=>({id,title,text,example,a,q:id==='order'?'Welke beleefde uitgang staat aan het einde van のみます?':id==='greeting'?'Schrijf おはようございます in romaji.':id==='like'?'Welk partikel staat vaak vóór すきです?':`Welke klank of uitgang leer je hier? (${title.split(':')[0]})`}));
+const grammarQuestions={desu:[['Vul aan: ねこ ___。 (Het is een kat.)','desu'],['Welk beleefd woord sluit これは ほん ___ af?','desu']],topic:[['Vul het topicpartikel in romaji aan: わたし ___ がくせいです。','wa'],['Welk partikel markeert het gespreksonderwerp? (uitspraak)','wa']],ga:[['Vul aan met het partikel が: ねこ ___ すきです。 (Ik houd van katten.)','ga'],['Welk partikel markeert wat je leuk vindt in いぬ ___ すきです?','ga']],wo:[['Vul aan: みず ___ のみます。 (uitspraak)','o',['wo']],['Welk partikel markeert het lijdend voorwerp? (uitspraak)','o',['wo']]],no:[['Vul aan: わたし ___ ほん (mijn boek).','no'],['Vul aan: にほん ___ くるま (Japanse auto).','no']],ni:[['Vul aan met het bestemmingspartikel に in romaji: がっこう ___ いきます。','ni'],['Vul aan: しちじ ___ おきます。 (Ik sta om zeven uur op.)','ni']],masu:[['Welke beleefde uitgang staat in のみ___?','masu'],['Vul aan: たべ___ (beleefde tegenwoordige tijd).','masu']],negative:[['Vul aan: のみ___ (ik drink niet, beleefd).','masen'],['Vul aan: たべ___ (ik eet niet, beleefd).','masen']],question:[['Vul aan: ねこです ___。 (Is het een kat?)','ka'],['Welk partikel maakt een beleefde zin tot een vraag?','ka']],order:[['Wat staat normaal aan het einde: onderwerp, object of gezegde?','gezegde',['werkwoord']],['Vul aan: みずを のみ___。','masu']],like:[['Vul aan met が: ねこ ___ すきです。 (Ik houd van katten.)','ga'],['Vul aan: すき ___。 (beleefd)','desu']],he:[['Hoe spreek je het richtingpartikel へ uit?','e'],['Vul aan met へ in romaji: がっこう ___ いきます。','e']],greeting:[['Hoe zeg je beleefd goedemorgen in romaji?','ohayougozaimasu'],['Hoe zeg je hartelijk bedankt in romaji?','arigatougozaimasu']],de:[['Vul aan: いえ ___ たべます。 (Ik eet thuis.)','de'],['Welk partikel markeert de plaats van een handeling?','de']]};
+const extraGrammar={desu:['Maak de naamwoordzin beleefd: ほん ___。','desu'],topic:['Wat is de uitspraak van は als topicpartikel?','wa'],ga:['Welk partikel markeert het grammaticale onderwerp?','ga'],wo:['Vul aan: パン ___ たべます。 (uitspraak van het objectpartikel)','o',['wo']],no:['Vul aan: わたし ___ かばん (mijn tas).','no'],ni:['Vul aan: ろくじ ___ おきます。 (om zes uur)','ni'],masu:['Vul aan: よみ___ (beleefd, niet-verleden).','masu'],negative:['Vul aan: いき___ (ik ga niet, beleefd).','masen'],question:['Vul aan: ほんです ___。 (Is het een boek?)','ka'],order:['Welk zinsdeel staat normaal achteraan?','gezegde',['werkwoord','predicaat']],like:['Vul aan met が: いぬ ___ すきです。','ga'],he:['Welk partikel schrijf je へ maar spreek je uit als e? (romaji-uitspraak)','e'],greeting:['Hoe zeg je sorry of pardon in romaji?','sumimasen'],de:['Vul aan: としょかん ___ よみます。 (Ik lees in de bibliotheek.)','de']};for(const g of GRAMMAR){grammarQuestions[g.id].push(extraGrammar[g.id]);g.questions=grammarQuestions[g.id].map(([q,a,aliases])=>({q,a,aliases}));Object.assign(g,g.questions[0]);}
 for(const r of RULES){if(r.id==='sokuon'){r.questions=[{q:'Hoe schrijf je きって in romaji?',a:'kitte'},{q:'Hoe schrijf je キット in romaji?',a:'kitto'}];r.text+=' In katakana geldt hetzelfde: キット = kitto.';}if(r.id==='yoon'){r.questions=[{q:'Hoe lees je きゃ?',a:'kya'},{q:'Hoe lees je キャ?',a:'kya'}];r.text+=' Katakana: キャ = kya.';}}
 const CONFUSIONS=['さ ち','ぬ め','れ ね','は ほ','シ ツ','ソ ン','ク ケ','わ れ','あ お','め ぬ','マ ム','ワ ウ','フ ワ','る ろ','き さ'].map(x=>x.split(' '));
 const WORLDS=['Sakura Village','Bamboo Forest','Mountain Temple','Spirit Forest','Neon Tokyo','Frozen Mountains','Celestial Sanctuary'];
@@ -150,7 +150,9 @@ const RAW_WORDS=[
   "kana": "たぬき",
   "romaji": "tanuki",
   "nl": "wasbeerhond",
-  "aliases": [],
+  "aliases": [
+   "Japanse wasbeerhond"
+  ],
   "category": "Dieren",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -309,9 +311,11 @@ const RAW_WORDS=[
   "id": "w026",
   "kana": "ごはん",
   "romaji": "gohan",
-  "nl": "rijst",
+  "nl": "gekookte rijst",
   "aliases": [
-   "maaltijd"
+   "rijst",
+   "maaltijd",
+   "eten"
   ],
   "category": "Eten",
   "pos": "zelfstandig naamwoord",
@@ -482,7 +486,10 @@ const RAW_WORDS=[
   "kana": "いも",
   "romaji": "imo",
   "nl": "knol",
-  "aliases": [],
+  "aliases": [
+   "aardappel",
+   "knolgewas"
+  ],
   "category": "Eten",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -595,7 +602,7 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Eten",
   "pos": "zelfstandig naamwoord",
-  "note": "Homofonen worden op betekenis en context onderscheiden."
+  "note": "鮭: zalm. Dezelfde kana-spelling als 酒 (sake, alcohol)."
  },
  {
   "id": "w055",
@@ -651,8 +658,11 @@ const RAW_WORDS=[
   "id": "w060",
   "kana": "さゆ",
   "romaji": "sayu",
-  "nl": "warm water",
-  "aliases": [],
+  "nl": "gekookt warm water",
+  "aliases": [
+   "warm water",
+   "heet water"
+  ],
   "category": "Drinken",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -681,11 +691,16 @@ const RAW_WORDS=[
   "id": "w063",
   "kana": "さけ",
   "romaji": "sake",
-  "nl": "Japanse rijstwijn",
-  "aliases": [],
+  "nl": "sake",
+  "aliases": [
+   "Japanse rijstwijn",
+   "rijstwijn",
+   "alcoholische drank",
+   "alcohol"
+  ],
   "category": "Drinken",
   "pos": "zelfstandig naamwoord",
-  "note": "Homofonen worden op betekenis en context onderscheiden."
+  "note": "酒: alcoholische drank; in deze les sake. Niet verwarren met 鮭 (zalm)."
  },
  {
   "id": "w064",
@@ -742,7 +757,10 @@ const RAW_WORDS=[
   "kana": "おとうと",
   "romaji": "otouto",
   "nl": "jongere broer",
-  "aliases": [],
+  "aliases": [
+   "mijn jongere broer",
+   "broertje"
+  ],
   "category": "Familie",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -752,7 +770,10 @@ const RAW_WORDS=[
   "kana": "いもうと",
   "romaji": "imouto",
   "nl": "jongere zus",
-  "aliases": [],
+  "aliases": [
+   "mijn jongere zus",
+   "zusje"
+  ],
   "category": "Familie",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -863,7 +884,9 @@ const RAW_WORDS=[
   "romaji": "tomodachi",
   "nl": "vriend",
   "aliases": [
-   "vriendin"
+   "vriendin",
+   "vriend",
+   "kameraad"
   ],
   "category": "Personen",
   "pos": "zelfstandig naamwoord",
@@ -919,7 +942,8 @@ const RAW_WORDS=[
   "romaji": "kare",
   "nl": "hij",
   "aliases": [
-   "vriend"
+   "vriend",
+   "mannelijke partner"
   ],
   "category": "Personen",
   "pos": "zelfstandig naamwoord",
@@ -931,7 +955,8 @@ const RAW_WORDS=[
   "romaji": "kanojo",
   "nl": "zij",
   "aliases": [
-   "vriendin"
+   "vriendin",
+   "vrouwelijke partner"
   ],
   "category": "Personen",
   "pos": "zelfstandig naamwoord",
@@ -1081,9 +1106,9 @@ const RAW_WORDS=[
   "id": "w102",
   "kana": "いち",
   "romaji": "ichi",
-  "nl": "een",
+  "nl": "één",
   "aliases": [
-   "één",
+   "een",
    "1"
   ],
   "category": "Getallen",
@@ -1625,7 +1650,10 @@ const RAW_WORDS=[
   "kana": "かいもの",
   "romaji": "kaimono",
   "nl": "boodschappen",
-  "aliases": [],
+  "aliases": [
+   "winkelen",
+   "boodschappen doen"
+  ],
   "category": "Dagelijks",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -1780,7 +1808,9 @@ const RAW_WORDS=[
   "romaji": "boushi",
   "nl": "hoed",
   "aliases": [
-   "pet"
+   "pet",
+   "muts",
+   "hoofddeksel"
   ],
   "category": "Voorwerpen",
   "pos": "zelfstandig naamwoord",
@@ -2097,7 +2127,10 @@ const RAW_WORDS=[
   "kana": "きっさてん",
   "romaji": "kissaten",
   "nl": "koffiehuis",
-  "aliases": [],
+  "aliases": [
+   "café",
+   "koffiezaak"
+  ],
   "category": "Plaatsen",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -2394,7 +2427,9 @@ const RAW_WORDS=[
   "romaji": "sumimasen",
   "nl": "excuseer",
   "aliases": [
-   "sorry"
+   "sorry",
+   "pardon",
+   "excuseer me"
   ],
   "category": "Begroetingen",
   "pos": "uitdrukking",
@@ -2457,10 +2492,13 @@ const RAW_WORDS=[
   "kana": "いただきます",
   "romaji": "itadakimasu",
   "nl": "uitdrukking voor het eten",
-  "aliases": [],
+  "aliases": [
+   "ik ontvang het dankbaar",
+   "eet smakelijk (voor het eten)"
+  ],
   "category": "Begroetingen",
   "pos": "uitdrukking",
-  "note": ""
+  "note": "Vaste dankbare uitdrukking vóór het eten, niet letterlijk eet smakelijk."
  },
  {
   "id": "w235",
@@ -2470,7 +2508,7 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Begroetingen",
   "pos": "uitdrukking",
-  "note": ""
+  "note": "Informele vaste dankbetuiging na een maaltijd. Beleefd: ごちそうさまでした。"
  },
  {
   "id": "w236",
@@ -2632,7 +2670,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w252",
@@ -2642,7 +2681,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w253",
@@ -2654,7 +2694,8 @@ const RAW_WORDS=[
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w254",
@@ -2666,7 +2707,8 @@ const RAW_WORDS=[
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w255",
@@ -2676,7 +2718,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w256",
@@ -2686,7 +2729,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w257",
@@ -2696,7 +2740,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w258",
@@ -2706,7 +2751,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w259",
@@ -2716,7 +2762,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w260",
@@ -2728,7 +2775,8 @@ const RAW_WORDS=[
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": "Homofonen worden op betekenis en context onderscheiden."
+  "note": "Homofonen worden op betekenis en context onderscheiden.",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w261",
@@ -2738,7 +2786,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w262",
@@ -2748,7 +2797,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w263",
@@ -2758,7 +2808,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w264",
@@ -2768,7 +2819,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w265",
@@ -2778,7 +2830,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w266",
@@ -2788,7 +2841,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w267",
@@ -2798,7 +2852,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w268",
@@ -2808,7 +2863,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w269",
@@ -2818,7 +2874,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w270",
@@ -2828,7 +2885,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w271",
@@ -2838,7 +2896,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w272",
@@ -2848,7 +2907,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w273",
@@ -2858,7 +2918,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w274",
@@ -2868,7 +2929,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w275",
@@ -2878,7 +2940,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w276",
@@ -2886,11 +2949,14 @@ const RAW_WORDS=[
   "romaji": "oshieru",
   "nl": "onderwijzen",
   "aliases": [
-   "vertellen"
+   "vertellen",
+   "leren aan iemand",
+   "lesgeven"
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w277",
@@ -2900,7 +2966,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w278",
@@ -2910,27 +2977,36 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w279",
   "kana": "いる",
   "romaji": "iru",
   "nl": "er zijn (levend)",
-  "aliases": [],
+  "aliases": [
+   "bestaan (levend)",
+   "aanwezig zijn (levend)"
+  ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w280",
   "kana": "ある",
   "romaji": "aru",
   "nl": "er zijn (niet-levend)",
-  "aliases": [],
+  "aliases": [
+   "bestaan (niet-levend)",
+   "aanwezig zijn (niet-levend)"
+  ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "woordenboekvorm"
  },
  {
   "id": "w281",
@@ -2940,7 +3016,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w282",
@@ -2950,7 +3027,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w283",
@@ -2960,7 +3038,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w284",
@@ -2972,7 +3051,8 @@ const RAW_WORDS=[
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w285",
@@ -2982,7 +3062,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w286",
@@ -2992,7 +3073,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w287",
@@ -3004,7 +3086,8 @@ const RAW_WORDS=[
   ],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w288",
@@ -3014,7 +3097,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w289",
@@ -3024,7 +3108,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w290",
@@ -3034,7 +3119,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w291",
@@ -3044,7 +3130,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w292",
@@ -3054,7 +3141,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd, ontkennend"
  },
  {
   "id": "w293",
@@ -3064,7 +3152,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd, ontkennend"
  },
  {
   "id": "w294",
@@ -3074,7 +3163,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd, ontkennend"
  },
  {
   "id": "w295",
@@ -3084,7 +3174,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w296",
@@ -3094,7 +3185,8 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Werkwoorden",
   "pos": "werkwoord",
-  "note": ""
+  "note": "",
+  "form": "beleefd"
  },
  {
   "id": "w297",
@@ -3151,7 +3243,10 @@ const RAW_WORDS=[
   "kana": "さむい",
   "romaji": "samui",
   "nl": "koud (weer)",
-  "aliases": [],
+  "aliases": [
+   "koud weer",
+   "koud (weer)"
+  ],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
   "note": ""
@@ -3161,7 +3256,10 @@ const RAW_WORDS=[
   "kana": "つめたい",
   "romaji": "tsumetai",
   "nl": "koud (voorwerp)",
-  "aliases": [],
+  "aliases": [
+   "koud aanvoelend",
+   "koud (voorwerp)"
+  ],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
   "note": ""
@@ -3348,13 +3446,15 @@ const RAW_WORDS=[
   "id": "w321",
   "kana": "すき",
   "romaji": "suki",
-  "nl": "geliefd",
+  "nl": "iets leuk vinden",
   "aliases": [
-   "leuk vinden"
+   "geliefd",
+   "leuk vinden",
+   "houden van"
   ],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
-  "note": ""
+  "note": "な-bijvoeglijk naamwoord; X が すきです = ik houd van X."
  },
  {
   "id": "w322",
@@ -3366,7 +3466,7 @@ const RAW_WORDS=[
   ],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
-  "note": ""
+  "note": "な-bijvoeglijk naamwoord, ondanks de eindletter い."
  },
  {
   "id": "w323",
@@ -3376,7 +3476,7 @@ const RAW_WORDS=[
   "aliases": [],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
-  "note": ""
+  "note": "な-bijvoeglijk naamwoord."
  },
  {
   "id": "w324",
@@ -3384,11 +3484,13 @@ const RAW_WORDS=[
   "romaji": "genki",
   "nl": "fit",
   "aliases": [
-   "gezond"
+   "gezond",
+   "energiek",
+   "levendig"
   ],
   "category": "Bijvoeglijk",
   "pos": "bijvoeglijk naamwoord",
-  "note": ""
+  "note": "な-bijvoeglijk naamwoord."
  },
  {
   "id": "w325",
@@ -3514,8 +3616,11 @@ const RAW_WORDS=[
   "id": "w337",
   "kana": "はなみ",
   "romaji": "hanami",
-  "nl": "kersenbloesem kijken",
-  "aliases": [],
+  "nl": "kersenbloesem bekijken",
+  "aliases": [
+   "kersenbloesem kijken",
+   "bloesem kijken"
+  ],
   "category": "Cultuur",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -3764,8 +3869,12 @@ const RAW_WORDS=[
   "id": "w362",
   "kana": "コンビニ",
   "romaji": "konbini",
-  "nl": "buurtwinkel",
-  "aliases": [],
+  "nl": "gemakswinkel",
+  "aliases": [
+   "buurtwinkel",
+   "convenience store",
+   "conbini"
+  ],
   "category": "Leenwoorden",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -3834,8 +3943,11 @@ const RAW_WORDS=[
   "id": "w369",
   "kana": "アイス",
   "romaji": "aisu",
-  "nl": "ijs",
-  "aliases": [],
+  "nl": "roomijs",
+  "aliases": [
+   "ijs",
+   "ijsje"
+  ],
   "category": "Leenwoorden",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -3984,8 +4096,11 @@ const RAW_WORDS=[
   "id": "w384",
   "kana": "パソコン",
   "romaji": "pasokon",
-  "nl": "computer",
-  "aliases": [],
+  "nl": "personal computer",
+  "aliases": [
+   "computer",
+   "pc"
+  ],
   "category": "Leenwoorden",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -4035,7 +4150,10 @@ const RAW_WORDS=[
   "kana": "フィルム",
   "romaji": "firumu",
   "nl": "filmrol",
-  "aliases": [],
+  "aliases": [
+   "film",
+   "fotofilm"
+  ],
   "category": "Leenwoorden",
   "pos": "zelfstandig naamwoord",
   "note": ""
@@ -4154,18 +4272,25 @@ const RAW_WORDS=[
   "id": "w401",
   "kana": "です",
   "romaji": "desu",
-  "nl": "zijn (beleefd)",
-  "aliases": [],
+  "nl": "zijn (beleefde vaststelling)",
+  "aliases": [
+   "zijn (beleefd)",
+   "beleefde koppelvorm"
+  ],
   "category": "Grammatica",
   "pos": "overig",
-  "note": ""
+  "note": "です is een beleefde vaststelling, niet het bestaan van een persoon of object."
  },
  {
   "id": "w402",
   "kana": "すき",
   "romaji": "suki",
   "nl": "leuk vinden",
-  "aliases": [],
+  "aliases": [
+   "iets leuk vinden",
+   "houden van",
+   "geliefd"
+  ],
   "category": "Grammatica",
   "pos": "overig",
   "note": ""
@@ -4227,19 +4352,25 @@ const RAW_WORDS=[
  {
   "id": "w408",
   "kana": "は",
-  "romaji": "ha",
-  "nl": "onderwerppartikel",
-  "aliases": [],
+  "romaji": "wa",
+  "nl": "gespreksonderwerppartikel",
+  "aliases": [
+   "onderwerppartikel",
+   "topicpartikel"
+  ],
   "category": "Grammatica",
   "pos": "overig",
-  "note": ""
+  "note": "Als gewoon teken ha; als partikel wa."
  },
  {
   "id": "w409",
   "kana": "が",
   "romaji": "ga",
-  "nl": "onderwerppartikel",
-  "aliases": [],
+  "nl": "grammaticaal onderwerppartikel",
+  "aliases": [
+   "onderwerppartikel",
+   "subjectpartikel"
+  ],
   "category": "Grammatica",
   "pos": "overig",
   "note": ""
@@ -4247,12 +4378,12 @@ const RAW_WORDS=[
  {
   "id": "w410",
   "kana": "を",
-  "romaji": "wo",
+  "romaji": "o",
   "nl": "objectpartikel",
   "aliases": [],
   "category": "Grammatica",
   "pos": "overig",
-  "note": ""
+  "note": "Als partikel meestal o; wo is een alternatieve romanisatie."
  },
  {
   "id": "w411",
@@ -4277,12 +4408,12 @@ const RAW_WORDS=[
  {
   "id": "w413",
   "kana": "へ",
-  "romaji": "he",
+  "romaji": "e",
   "nl": "richtingspartikel",
   "aliases": [],
   "category": "Grammatica",
   "pos": "overig",
-  "note": ""
+  "note": "Als gewoon teken he; als richtingpartikel e."
  },
  {
   "id": "w414",
@@ -6049,17 +6180,210 @@ const RAW_SENTENCES=[
   "grammar": [
    "greeting"
   ]
+ },
+ {
+  "id": "s116",
+  "kana": "わたしの ほんです。",
+  "romaji": "watashi no hon desu",
+  "nl": "Het is mijn boek.",
+  "words": [
+   "わたし",
+   "ほん",
+   "です"
+  ],
+  "grammar": [
+   "no",
+   "desu"
+  ]
+ },
+ {
+  "id": "s117",
+  "kana": "これは わたしの かばんです。",
+  "romaji": "kore wa watashi no kaban desu",
+  "nl": "Dit is mijn tas.",
+  "words": [
+   "これ",
+   "わたし",
+   "かばん",
+   "です"
+  ],
+  "grammar": [
+   "topic",
+   "no",
+   "desu",
+   "order"
+  ]
+ },
+ {
+  "id": "s118",
+  "kana": "にほんの くるまです。",
+  "romaji": "nihon no kuruma desu",
+  "nl": "Het is een Japanse auto.",
+  "words": [
+   "にほん",
+   "くるま",
+   "です"
+  ],
+  "grammar": [
+   "no",
+   "desu"
+  ]
+ },
+ {
+  "id": "s119",
+  "kana": "いえで ごはんを たべます。",
+  "romaji": "ie de gohan o tabemasu",
+  "nl": "Ik eet thuis rijst.",
+  "words": [
+   "いえ",
+   "ごはん",
+   "たべます"
+  ],
+  "grammar": [
+   "de",
+   "wo",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s120",
+  "kana": "いえで ほんを よみます。",
+  "romaji": "ie de hon o yomimasu",
+  "nl": "Ik lees thuis een boek.",
+  "words": [
+   "いえ",
+   "ほん",
+   "よみます"
+  ],
+  "grammar": [
+   "de",
+   "wo",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s121",
+  "kana": "としょかんで ほんを よみます。",
+  "romaji": "toshokan de hon o yomimasu",
+  "nl": "Ik lees een boek in de bibliotheek.",
+  "words": [
+   "としょかん",
+   "ほん",
+   "よみます"
+  ],
+  "grammar": [
+   "de",
+   "wo",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s122",
+  "kana": "がっこうへ いきます。",
+  "romaji": "gakkou e ikimasu",
+  "nl": "Ik ga naar school.",
+  "words": [
+   "がっこう",
+   "いきます"
+  ],
+  "grammar": [
+   "he",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s123",
+  "kana": "えきへ いきます。",
+  "romaji": "eki e ikimasu",
+  "nl": "Ik ga naar het station.",
+  "words": [
+   "えき",
+   "いきます"
+  ],
+  "grammar": [
+   "he",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s124",
+  "kana": "にほんへ いきます。",
+  "romaji": "nihon e ikimasu",
+  "nl": "Ik ga naar Japan.",
+  "words": [
+   "にほん",
+   "いきます"
+  ],
+  "grammar": [
+   "he",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s125",
+  "kana": "がっこうに いきません。",
+  "romaji": "gakkou ni ikimasen",
+  "nl": "Ik ga niet naar school.",
+  "words": [
+   "がっこう",
+   "いきません"
+  ],
+  "grammar": [
+   "ni",
+   "negative",
+   "masu",
+   "order"
+  ]
+ },
+ {
+  "id": "s126",
+  "kana": "みずを のみますか。",
+  "romaji": "mizu o nomimasu ka",
+  "nl": "Drink je water?",
+  "words": [
+   "みず",
+   "のみます"
+  ],
+  "grammar": [
+   "wo",
+   "masu",
+   "question"
+  ]
+ },
+ {
+  "id": "s127",
+  "kana": "ねこが すきですか。",
+  "romaji": "neko ga suki desu ka",
+  "nl": "Houd je van katten?",
+  "words": [
+   "ねこ",
+   "すき",
+   "です"
+  ],
+  "grammar": [
+   "ga",
+   "like",
+   "desu",
+   "question"
+  ]
  }
 ];
-
 return {RAW_SENTENCES,RAW_WORDS};
 })();
 M['content']=(()=>{
 const {RAW_WORDS,RAW_SENTENCES}=M['content-data'];
 const {requirements}=M['kana'];
 function macrons(r,kana){let x=r.replace(/ou/g,'ō').replace(/oo/g,'ō').replace(/uu/g,'ū').replace(/aa/g,'ā');if(/[ァ-ヺー]/.test(kana))x=x.replace(/ee/g,'ē').replace(/ii/g,'ī');return x===r?[]:[x];}
-const WORDS=RAW_WORDS.map(w=>({...w,...requirements(w.kana),romajiAliases:[...macrons(w.romaji,w.kana),...(w.kana==='まっちゃ'?['maccha']:[])],difficulty:w.kana.length<3?1:w.kana.length<6?2:3,note:w.note||(['こんにちは','こんばんは'].includes(w.kana)?'De historische afsluitende は wordt als wa uitgesproken.':'')}));
+const WORDS=RAW_WORDS.map(w=>({...w,...requirements(w.kana),romajiAliases:[...macrons(w.romaji,w.kana),...(w.kana==='まっちゃ'?['maccha']:[]),...(w.id==='w410'?['wo']:[])],difficulty:w.kana.length<3?1:w.kana.length<6?2:3,note:w.note||(['こんにちは','こんばんは'].includes(w.kana)?'De historische afsluitende は wordt als wa uitgesproken.':'')}));
 const SENTENCES=RAW_SENTENCES.map(s=>{let req=requirements(s.kana);if(s.grammar.includes('topic'))req.rules.push('particleHa');if(s.grammar.includes('wo'))req.rules.push('particleWo');if(s.grammar.includes('he'))req.rules.push('particleHe');if(['こんにちは。','こんばんは。'].includes(s.kana))req.rules.push('particleHa');return {...s,...req,aliases:s.nl.startsWith('Ik houd van')?[s.nl.replace('houd','hou')]:[],romajiAliases:macrons(s.romaji,s.kana),wordIds:s.words.map(k=>WORDS.find(w=>w.kana===k&&w.category!=='Grammatica')?.id??WORDS.find(w=>w.kana===k)?.id),difficulty:s.grammar.length>2?2:1,explanation:s.grammar.includes('wo')?'を (o) markeert het object; het werkwoord staat achteraan.':s.grammar.includes('topic')?'は (wa) markeert het onderwerp van gesprek.':s.grammar.includes('ni')?'に markeert hier de bestemming.':s.grammar.includes('like')?'が markeert wat je leuk vindt.':'Beleefde of vaste uitdrukking; het gezegde staat achteraan.'}});
+for(const w of WORDS){const r={w408:'particleHa',w410:'particleWo',w413:'particleHe'}[w.id];if(r)w.rules.push(r);if(['こんにちは','こんばんは'].includes(w.kana))w.rules.push('particleHa');w.rules=[...new Set(w.rules)];}
+for(const st of SENTENCES){st.rules=[...new Set(st.rules)];if(st.grammar.includes('de'))st.explanation='で (de) markeert de plaats van een handeling; を (o) markeert het object.';else if(st.grammar.includes('no'))st.explanation='の (no) verbindt zelfstandige naamwoorden: bezit of relatie.';else if(st.grammar.includes('he'))st.explanation='へ (e) geeft de richting aan.';if(st.grammar.includes('negative'))st.explanation+=' ません is de beleefde ontkenning.';if(st.grammar.includes('question'))st.explanation+=' か maakt een beleefde vraag.';}
 const BY_WORD=Object.fromEntries(WORDS.map(w=>[w.id,w]));
 const BY_SENTENCE=Object.fromEntries(SENTENCES.map(w=>[w.id,w]));
 
@@ -6090,12 +6414,12 @@ const ACHIEVEMENTS=[['first','Eerste stap','lessons',1],['five','Vijf tekens','m
 return {ACHIEVEMENTS,BY_ITEM,BY_PET,ITEMS,LEVELS,PETS};
 })();
 M['store']=(()=>{
-const {VERSION,CFG,uid}=M['config'];
+const {VERSION,RELEASE,CFG,uid}=M['config'];
 const {ITEMS,BY_ITEM,BY_PET,ACHIEVEMENTS}=M['game-data'];
 const {BY_KANA,LESSONS,GRAMMAR,RULES}=M['kana'];
 const {BY_WORD,BY_SENTENCE}=M['content'];
 const KEY='kanaquest.save.v1';
-function fresh(){let inventory=ITEMS.filter(i=>i.level===1&&i.price===0).map(i=>i.id);return {version:VERSION,profile:{name:'Reiziger',created:Date.now(),onboarded:false},settings:{goal:10,duration:7,newChars:5,questions:20,sound:true,animations:true,theme:'dark',romaji:true,beginner:true,script:'h',slow:false},progress:{kana:{},word:{},sentence:{},grammar:{},rule:{}},lessons:{},session:null,xp:0,coins:CFG.coins.start,ledger:[{id:'start',at:Date.now(),xp:0,coins:20,reason:'Startbonus'}],claims:{start:true},inventory,avatar:{skin:'#c58b65',hairColor:'#302b36',body:'A',equipment:Object.fromEntries(ITEMS.filter(i=>inventory.includes(i.id)&&!i.id.startsWith('starter-')).map(i=>[i.slot,i.id]))},pets:[],activePet:null,eggs:[],activeEgg:null,achievements:[],quests:{},days:{},stats:{correct:0,wrong:0,lessons:0,perfect:0,reviews:0,improved:0,purchases:0,hatched:0,minutes:0,weeks:0},history:[],lastReveal:null}};
+function fresh(){let inventory=ITEMS.filter(i=>i.level===1&&i.price===0).map(i=>i.id);return {version:VERSION,learningRelease:RELEASE,profile:{name:'Reiziger',created:Date.now(),onboarded:false},settings:{goal:10,duration:7,newChars:5,questions:20,sound:true,animations:true,theme:'dark',romaji:true,beginner:true,script:'h',slow:false},progress:{kana:{},word:{},sentence:{},grammar:{},rule:{}},lessons:{},session:null,xp:0,coins:CFG.coins.start,ledger:[{id:'start',at:Date.now(),xp:0,coins:20,reason:'Startbonus'}],claims:{start:true},inventory,avatar:{skin:'#c58b65',hairColor:'#302b36',body:'A',equipment:Object.fromEntries(ITEMS.filter(i=>inventory.includes(i.id)&&!i.id.startsWith('starter-')).map(i=>[i.slot,i.id]))},pets:[],activePet:null,eggs:[],activeEgg:null,achievements:[],quests:{},days:{},stats:{correct:0,wrong:0,lessons:0,perfect:0,reviews:0,improved:0,purchases:0,hatched:0,minutes:0,weeks:0},history:[],lastReveal:null}};
 function validate(s){if(!s||s.version!==VERSION||typeof s.profile?.name!=='string'||!Number.isFinite(s.xp)||s.xp<0||!Number.isFinite(s.coins)||s.coins<0||!s.progress||!s.settings||!s.avatar?.equipment||!s.stats||!s.claims||!s.days||!s.lessons||!s.quests||!['ledger','inventory','pets','eggs','achievements','history'].every(k=>Array.isArray(s[k])))throw Error('Ongeldige of niet-ondersteunde KanaQuest-back-up.');for(let k of ['kana','word','sentence','grammar','rule']){if(!s.progress[k]||typeof s.progress[k]!=='object'||Array.isArray(s.progress[k]))throw Error('Ongeldige voortgang.');for(let p of Object.values(s.progress[k]))if(!p||!Number.isFinite(p.attempts)||!Number.isFinite(p.score)||!Number.isFinite(p.due)||!Array.isArray(p.days))throw Error('Ongeldige leergegevens.');}if(s.ledger.reduce((a,x)=>a+(Number.isFinite(x.coins)?x.coins:NaN),0)!==s.coins||s.ledger.reduce((a,x)=>a+(Number.isFinite(x.xp)?x.xp:NaN),0)!==s.xp)throw Error('Transactiehistorie komt niet overeen met saldo.');const validId=x=>typeof x==='string'&&/^[a-zA-Z0-9-]+$/.test(x);const finite=x=>Number.isFinite(x)&&x>=0;const unique=arr=>new Set(arr).size===arr.length;
 if(!unique(s.inventory)||!s.inventory.every(id=>BY_ITEM[id])||!unique(s.ledger.map(x=>x.id))||!s.ledger.every(x=>typeof x.id==='string'&&Number.isFinite(x.xp)&&x.xp>=0&&Number.isFinite(x.coins))||!s.achievements.every(id=>ACHIEVEMENTS.some(a=>a.id===id)))throw Error('Ongeldige inventaris, beloningen of transacties.');
 if(!['h','k'].includes(s.settings.script)||!['dark','light'].includes(s.settings.theme)||![5,10,15,20,30].includes(s.settings.goal)||![5,7,10].includes(s.settings.duration)||![2,3,4,5,6].includes(s.settings.newChars)||![10,15,20,30].includes(s.settings.questions))throw Error('Ongeldige instellingen.');
@@ -6105,14 +6429,18 @@ if(!unique(s.eggs.map(x=>x.id))||!s.eggs.every(e=>validId(e.id)&&CFG.eggs.some(t
 const catalogs={kana:BY_KANA,word:BY_WORD,sentence:BY_SENTENCE,grammar:Object.fromEntries(GRAMMAR.map(x=>[x.id,x])),rule:Object.fromEntries(RULES.map(x=>[x.id,x]))};
 for(let [kind,cat] of Object.entries(catalogs))for(let [id,p] of Object.entries(s.progress[kind]))if(!Object.hasOwn(cat,id)||!finite(p.score)||p.score>100||!finite(p.correct)||!finite(p.wrong)||!finite(p.active)||!finite(p.stage)||p.stage>7||!p.types||!p.confused||!Array.isArray(p.sessions))throw Error('Ongeldige leerverwijzing.');
 if(s.session){let x=s.session;if(!validId(x.id)||!Array.isArray(x.questions)||!Array.isArray(x.answers)||!Number.isInteger(x.index)||x.index<0||x.index>=x.questions.length||!x.questions.every(q=>catalogs[q.kind]&&Object.hasOwn(catalogs[q.kind],q.id)&&typeof q.answer==='string'&&typeof q.prompt==='string')||x.lesson&&!LESSONS.some(l=>l.id===x.lesson))throw Error('Ongeldige opgeslagen oefening.');}
-return s;}
+if(s.learningRelease!==undefined&&(typeof s.learningRelease!=='string'||!/^\d+(?:\.\d+){1,2}$/.test(s.learningRelease)))throw Error('Ongeldige releaseversie.');for(let group of Object.values(s.progress))for(let p of Object.values(group)){for(let key of ['recallDays','productionDays','semanticDays'])if(p[key]!==undefined&&(!Array.isArray(p[key])||!p[key].every(x=>typeof x==='string')))throw Error('Ongeldige leerbewijzen.');if(p.recent!==undefined&&(!Array.isArray(p.recent)||p.recent.length>12||!p.recent.every(x=>x===0||x===1)))throw Error('Ongeldige antwoordhistorie.');for(let key of ['evidence','streak','lapses'])if(p[key]!==undefined&&(!Number.isInteger(p[key])||p[key]<0))throw Error('Ongeldige leerbewijzen.');}return s;}
 function migrate(s){if(s?.version===0){const defaults=fresh();s={...defaults,...s,version:VERSION,settings:{...defaults.settings,...s.settings},stats:{...defaults.stats,...s.stats},progress:{...defaults.progress,...s.progress}};}return validate(s)}
-function load(storage=globalThis.localStorage){let raw=storage.getItem(KEY);if(!raw)return fresh();return migrate(JSON.parse(raw));}
+const RESET_BACKUP=KEY+'.before-learning-'+RELEASE;
+function compareRelease(a,b){let aa=String(a).split('.').map(Number),bb=String(b).split('.').map(Number);for(let i=0;i<Math.max(aa.length,bb.length);i++){let d=(aa[i]??0)-(bb[i]??0);if(d)return d;}return 0;}
+function resetLearning(s){let f=fresh();return {...s,learningRelease:RELEASE,progress:f.progress,lessons:{},session:null,history:[],days:{},quests:{},stats:{...f.stats,purchases:s.stats.purchases??0,hatched:s.stats.hatched??0}};}
+function load(storage=globalThis.localStorage){let raw=storage.getItem(KEY);if(!raw)return fresh();let s=migrate(JSON.parse(raw));if(s.learningRelease!==RELEASE&&(!s.learningRelease||compareRelease(s.learningRelease,RELEASE)<0)){let next=resetLearning(s);validate(next);if(!storage.getItem(RESET_BACKUP))storage.setItem(RESET_BACKUP,raw);storage.setItem(KEY,JSON.stringify(next));return next;}return s;}
+
 function save(s,storage=globalThis.localStorage){storage.setItem(KEY,JSON.stringify(s));}
 function backup(s){return JSON.stringify(s,null,2)}
-function restore(raw){return migrate(JSON.parse(raw));}
+function restore(raw){let s=migrate(JSON.parse(raw));if(s.learningRelease!==RELEASE&&(!s.learningRelease||compareRelease(s.learningRelease,RELEASE)<0)){for(let group of Object.values(s.progress))for(let p of Object.values(group))if(p.attempts&&!p.recallDays){p.stage=Math.min(p.stage,2);p.score=Math.min(p.score,70);p.due=Date.now();}}return {...s,learningRelease:RELEASE};}
 
-return {KEY,backup,fresh,load,restore,save};
+return {KEY,RESET_BACKUP,backup,fresh,load,restore,save,resetLearning};
 })();
 M['assets']=(()=>{
 // Asset contract: relative URLs, replace only via manifest. No external runtime dependencies.
@@ -6127,14 +6455,24 @@ const {KANA,BY_KANA,LESSONS,RULES,GRAMMAR,CONFUSIONS}=M['kana'];
 const {WORDS,SENTENCES}=M['content'];
 const normalize=s=>String(s??'').toLowerCase().normalize('NFKC').trim().replace(/[\s。、！？?!.,’'\-]/g,'');
 const nlNorm=s=>normalize(String(s??'').trim().replace(/^(?:een|de|het)\s+/i,''));
-function checkAnswer(q,a){let norm=q.lang==='nl'?nlNorm:normalize;return [q.answer,...(q.aliases??[])].some(x=>norm(x)===norm(a));}
-const empty=()=>({attempts:0,correct:0,wrong:0,active:0,days:[],sessions:[],score:0,stage:0,due:0,last:0,first:0,lastAdvance:0,confused:{},types:{},introduced:false,semantic:0,semanticDays:[]});
-function status(p){if(!p?.introduced)return 0;let meaningOK=!p.needsMeaning||(p.semantic>=2&&(p.semanticDays??[]).length>=2);if(meaningOK&&p.score>=90&&p.stage>=5&&p.days.length>=5&&p.active>=5)return 5;if(meaningOK&&p.score>=75&&p.stage>=2&&p.days.length>=2&&p.active>=2)return 4;if(p.score>=50&&p.correct>=3&&p.active>=1)return 3;if(p.attempts)return 2;return 1;}
+function checkAnswer(q,a){let norm=q.lang==='nl'?nlNorm:normalize;let input=norm(a);return !!input&&[q.answer,...(q.aliases??[])].some(x=>norm(x)===input);}
+const empty=()=>({attempts:0,correct:0,wrong:0,active:0,days:[],sessions:[],score:0,stage:0,due:0,last:0,first:0,lastAdvance:0,confused:{},types:{},introduced:false,semantic:0,semanticDays:[],recallDays:[],productionDays:[],evidence:0,streak:0,lapses:0,recent:[]});
+function status(p){if(!p?.introduced)return 0;let recallDays=p.recallDays??[],meaningOK=!p.needsMeaning||((p.semanticDays??[]).length>=2&&(p.productionDays??[]).length>=1);if(meaningOK&&p.score>=90&&p.stage>=5&&recallDays.length>=5&&p.evidence>=5)return 5;if(meaningOK&&p.score>=75&&p.stage>=3&&recallDays.length>=2&&p.evidence>=3)return 4;if(p.score>=45&&p.correct>=3&&p.active>=1)return 3;if(p.attempts)return 2;return 1;}
 const STATUS=['Niet geleerd','Geïntroduceerd','In ontwikkeling','Bekend','Goed beheerst','Meester'];
 const mastered=(s,kind,id)=>status(s.progress[kind][id])>=4;
 function introduce(s,kind,id){let p=s.progress[kind][id]??=empty();p.introduced=true;return p;}
-function record(s,q,correct,answer,sessionId,now=Date.now()){let p=introduce(s,q.kind,q.id);let before=status(p),wasDue=p.due<=now,previousLast=p.last;p.attempts++;p.last=now;p.first||=now;let d=dayKey(now);if(!p.days.includes(d))p.days.push(d);if(!p.sessions.includes(sessionId))p.sessions.push(sessionId);let type=p.types[q.type]??={correct:0,wrong:0};type[correct?'correct':'wrong']++;if(q.kind==='word'||q.kind==='sentence')p.needsMeaning=true;if(correct){p.correct++;if(q.active)p.active++;if((q.kind==='word'||q.kind==='sentence')&&['meaning','translate','build','listen'].includes(q.type)){p.semantic=(p.semantic??0)+1;p.semanticDays??=[];if(!p.semanticDays.includes(d))p.semanticDays.push(d);}p.score=Math.min(100,p.score+(q.active?19:11));if(wasDue&&(q.active||p.stage===0)&&(!p.lastAdvance||now-p.lastAdvance>=CFG.intervals[Math.max(0,p.stage-1)])){p.stage=Math.min(CFG.intervals.length,p.stage+1);p.lastAdvance=now;p.due=now+CFG.intervals[p.stage-1];}else if(!p.due)p.due=now+10*MIN;}else{p.wrong++;p.score=Math.max(0,p.score-14);p.stage=Math.max(0,p.stage-1);p.due=now+10*MIN;let mistaken=KANA.find(k=>k.script===BY_KANA[q.id]?.script&&(normalize(k.romaji)===normalize(answer)||k.char===answer)&&k.id!==q.id);if(mistaken)p.confused[mistaken.id]=(p.confused[mistaken.id]??0)+1;}
-return {before,after:status(p),wasDue,previousLast,p};}
+function markDay(arr,d){if(!arr.includes(d))arr.push(d);}
+function record(s,q,correct,answer,sessionId,now=Date.now()){let p=introduce(s,q.kind,q.id);let before=status(p),wasDue=p.due<=now,previousLast=p.last,d=dayKey(now),active=q.active&&!q.assisted;
+ for(const k of ['recallDays','productionDays','semanticDays','recent'])p[k]??=[];for(const k of ['evidence','streak','lapses','semantic'])p[k]??=0;
+ p.attempts++;p.last=now;p.first||=now;markDay(p.days,d);if(!p.sessions.includes(sessionId)){p.sessions.push(sessionId);p.sessions=p.sessions.slice(-100);}let type=p.types[q.type]??={correct:0,wrong:0};type[correct?'correct':'wrong']++;p.recent.push(correct?1:0);p.recent=p.recent.slice(-12);let lexical=q.kind==='word'||q.kind==='sentence';if(lexical)p.needsMeaning=true;let advanced=false;if(lexical&&q.assisted&&!p.evidence)p.guidedOnly=true;else if(!q.assisted)p.guidedOnly=false;
+ if(correct){p.correct++;if(active)p.active++;
+   if(active&&!q.retry){if(lexical&&['meaning','listen'].includes(q.type)){p.semantic++;markDay(p.semanticDays,d);}if(lexical&&['translate','build'].includes(q.type))markDay(p.productionDays,d);}
+   if(active&&wasDue&&!q.retry){p.stage=Math.min(CFG.intervals.length,p.stage+1);p.lastAdvance=now;p.due=now+CFG.intervals[p.stage-1];p.evidence++;p.streak++;markDay(p.recallDays,d);p.score=Math.min(100,p.score+25);advanced=true;}
+   else if(!p.evidence)p.score=Math.min(40,p.score+(active?9:5));else if(!q.retry)p.score=Math.max(p.score,Math.min(Math.max(55,Math.min(100,p.evidence*25+10)),p.score+(active?3:1)));
+   if(!p.due)p.due=now+10*MIN;
+ }else{p.wrong++;p.streak=0;p.lapses++;p.score=Math.max(0,p.score-(active?22:14));p.stage=Math.max(0,p.stage-2);p.due=now+10*MIN;let mistaken=KANA.find(k=>k.script===BY_KANA[q.id]?.script&&(normalize(k.romaji)===normalize(answer)||k.char===answer)&&k.id!==q.id);if(mistaken)p.confused[mistaken.id]=(p.confused[mistaken.id]??0)+1;}
+ return {before,after:status(p),wasDue,previousLast,p,advanced};}
+
 const availableWords=s=>WORDS.filter(w=>w.requires.every(id=>mastered(s,'kana',id))&&w.rules.every(id=>mastered(s,'rule',id))&&(!['こんにちは','こんばんは'].includes(w.kana)||mastered(s,'rule','particleHa')));
 const availableSentences=s=>SENTENCES.filter(w=>w.requires.every(id=>mastered(s,'kana',id))&&w.rules.every(id=>mastered(s,'rule',id))&&w.wordIds.every(id=>mastered(s,'word',id))&&w.grammar.every(id=>mastered(s,'grammar',id)));
 const availableRules=s=>RULES.filter(r=>r.requires.every(id=>status(s.progress.kana[id])>=3)||((r.id==='sokuon'||r.id==='yoon')&&r.requires.every(id=>{let k=BY_KANA[id];let kat=[...k.char].map(c=>String.fromCharCode(c.charCodeAt(0)+96)).join('');return status(s.progress.kana['k:'+kat])>=3;}))); 
@@ -6153,10 +6491,9 @@ function kanaRound(items,previous=[]){
   }
   return out;
 }
-function kanaWeight(s,k){
-  let p=s.progress.kana[k.id];
-  return 1+(100-(p?.score??0))/35+3*(p?.wrong??0)/Math.max(1,p?.attempts??0)+Math.min(3,Object.values(p?.confused??{}).reduce((a,b)=>a+b,0));
-}
+function weakness(p,now=Date.now()){if(!p?.attempts)return 1;let recent=p.recent??[],error=recent.length?1-recent.reduce((a,b)=>a+b,0)/recent.length:p.wrong/Math.max(1,p.attempts);return 1+(100-p.score)/25+4*error+Math.min(4,Object.values(p.confused??{}).reduce((a,b)=>a+b,0))+Math.min(4,Math.max(0,(now-p.due)/DAY));}
+function kanaWeight(s,k){return weakness(s.progress.kana[k.id]);}
+
 function weightedKana(s,items,count){
   let rest=[...items],out=[];
   while(rest.length&&out.length<count){
@@ -6179,11 +6516,21 @@ function kanaQ(k,type,pool=KANA,s=null){
       .sort((a,b)=>b.rank-a.rank);
     let distractors=[];
     for(let {x} of candidates){let v=reverse?x.char:x.romaji,n=normalize(v);if(!seen.has(n)){seen.add(n);distractors.push(v);}if(distractors.length===3)break;}
-    if(distractors.length)return {...base,type,phase:reverse?'Omgekeerde herkenning':'Herkenning',prompt:reverse?k.romaji:k.char,answer:correct,...(reverse?{}:{aliases:k.aliases}),options:shuffle([correct,...distractors]),active:false};
+    if(distractors.length)return {...base,type,phase:reverse?'Omgekeerde herkenning':'Herkenning',prompt:reverse?(k.romaji+(k.kind==='small'?' · klein teken':(['ぢ','づ','ヂ','ヅ'].includes(k.char)?' · D-rij':(['じ','ず','ジ','ズ'].includes(k.char)?' · Z-rij':'')))):k.char,answer:correct,...(reverse?{}:{aliases:k.aliases}),options:shuffle([correct,...distractors]),active:false};
   }
   return {...base,type:'recall',phase:'Actieve herinnering',prompt:k.char,answer:k.romaji,aliases:k.aliases,options:null,active:true};
 }
-function wordQ(w,type='meaning',pool=WORDS,kind='word'){let isSentence=kind==='sentence';let base={kind,id:w.id,type,phase:isSentence?'Zinnentraining':'Woordentraining',help:`${w.kana} · ${w.romaji} · ${w.nl}`,audio:w.kana};if(type==='meaning'||type==='meaningChoice'||type==='listen')return {...base,prompt:type==='listen'?'Luister naar de Japanse uitspraak'+(!isSentence&&WORDS.filter(x=>x.kana===w.kana&&x.nl!==w.nl).length?' · '+w.category:''):(!isSentence&&WORDS.filter(x=>x.kana===w.kana&&x.nl!==w.nl).length?`${w.kana} · ${w.category}`:w.kana),answer:w.nl,aliases:w.aliases??[],lang:'nl',options:type==='meaningChoice'?options(w.nl,pool.map(x=>x.nl)):null,active:type!=='meaningChoice',listen:type==='listen'};if(type==='romaji'||type==='translate')return {...base,prompt:type==='romaji'?w.kana:w.nl,answer:w.romaji,aliases:w.romajiAliases??[],active:true};if(type==='build'){let units=isSentence?w.kana.replace(/[。！？]/g,'').split(/\s+/):[...w.kana];return {...base,prompt:w.nl,answer:units.join(''),tiles:shuffle(units),active:true};}if(type==='missingWord'&&isSentence){let targets=w.words.filter(x=>w.kana.includes(x));let correct=targets[Math.floor(Math.random()*targets.length)];return {...base,prompt:w.kana.replace(correct,'＿＿')+' · '+w.nl,answer:correct,options:options(correct,pool.flatMap(x=>x.words??[])),active:false};}if(type==='missing'){let units=[...w.kana], candidates=units.map((c,i)=>/[ぁ-んァ-ヺ]/.test(c)?i:-1).filter(i=>i>=0),i=candidates[Math.floor(Math.random()*candidates.length)];return {...base,prompt:units.map((c,j)=>i===j?'＿':c).join('')+' · '+w.nl,answer:units[i],options:options(units[i],KANA.filter(k=>k.kind==='base').map(k=>k.char)),active:false};}if(type==='contrast'){let diff=x=>Math.abs(x.length-w.kana.length)+[...x].reduce((n,c,i)=>n+(c===w.kana[i]?0:1),0);let close=[...new Set(pool.map(x=>x.kana))].filter(x=>x!==w.kana).sort((a,b)=>diff(a)-diff(b)).slice(0,3);return {...base,prompt:w.romaji,answer:w.kana,options:shuffle([w.kana,...close]),active:false};}return {...base,prompt:w.romaji,answer:w.kana,options:options(w.kana,pool.map(x=>x.kana)),active:false};}
+function wordQ(w,type='meaning',pool=WORDS,kind='word'){
+ let isSentence=kind==='sentence',same=(isSentence?SENTENCES:WORDS).filter(x=>x.id!==w.id&&x.kana===w.kana),sameSense=same.filter(x=>x.category===w.category),ambiguity=!isSentence&&same.some(x=>x.nl!==w.nl),context=ambiguity?' · '+w.category:'',base={kind,id:w.id,type,phase:isSentence?'Zinnentraining':'Woordentraining',help:`${w.kana} · ${w.romaji} · ${w.nl}${w.note?' · '+w.note:''}`,audio:w.kana};
+ let aliases=[...(w.aliases??[]),...sameSense.flatMap(x=>[x.nl,...(x.aliases??[])])],valid=new Set([w.nl,...aliases].map(nlNorm));
+ if(['meaning','meaningChoice','listen'].includes(type)){let candidates=pool.map(x=>x.nl).filter(x=>!valid.has(nlNorm(x))),opts=type==='meaningChoice'?options(w.nl,candidates):null;if(opts?.length===1)opts=null;return {...base,type:opts?'meaningChoice':type==='listen'?'listen':'meaning',prompt:type==='listen'?'Luister naar de Japanse uitspraak'+context:w.kana+context,answer:w.nl,aliases,lang:'nl',options:opts,active:!opts,listen:type==='listen'};}
+ if(type==='romaji'||type==='translate'){let others=(isSentence?SENTENCES:WORDS).filter(x=>x.id!==w.id&&nlNorm(x.nl)===nlNorm(w.nl));let ctx=type==='translate'&&others.length&&!isSentence?(w.form?' · '+w.form:' · '+w.category):'';let variants=type==='translate'?others.filter(x=>isSentence||x.category===w.category&&x.form===w.form).flatMap(x=>[x.romaji,...(x.romajiAliases??[])]):[];return {...base,prompt:type==='romaji'?w.kana:w.nl+ctx,answer:w.romaji,aliases:[...(w.romajiAliases??[]),...variants],active:true};}
+ if(type==='build'){let units=isSentence?w.kana.replace(/[。！？]/g,'').split(/\s+/):[...w.kana];if(units.length<2)return wordQ(w,'translate',pool,kind);return {...base,prompt:w.nl+(w.form?' · '+w.form:''),answer:units.join(''),tiles:shuffle(units),active:true};}
+ if(type==='missingWord'&&isSentence){let targets=w.words.filter(x=>w.kana.includes(x));let correct=targets[Math.floor(Math.random()*targets.length)];if(!correct)return wordQ(w,'meaning',pool,kind);let opts=options(correct,pool.flatMap(x=>x.words??[]).filter(x=>x!==correct&&!w.kana.includes(x)));return opts.length>1?{...base,prompt:w.kana.replace(correct,'＿＿')+' · '+w.nl,answer:correct,options:opts,active:false}:wordQ(w,'meaning',pool,kind);}
+ if(type==='missing'){let units=[...w.kana],candidates=units.map((c,i)=>/[ぁ-んァ-ヺ]/.test(c)?i:-1).filter(i=>i>=0),i=candidates[Math.floor(Math.random()*candidates.length)];if(i===undefined)return wordQ(w,'romaji',pool,kind);let opts=options(units[i],KANA.filter(k=>k.kind==='base'&&(units[i]>='ァ'?k.script==='k':k.script==='h')).map(k=>k.char));return {...base,prompt:units.map((c,j)=>i===j?'＿':c).join('')+' · '+w.nl,answer:units[i],options:opts,active:false};}
+ let candidates=pool.filter(x=>normalize(x.romaji)!==normalize(w.romaji)).map(x=>x.kana),diff=x=>Math.abs(x.length-w.kana.length)+[...x].reduce((n,c,i)=>n+(c===w.kana[i]?0:1),0);let close=type==='contrast'?[...new Set(candidates)].sort((a,b)=>diff(a)-diff(b)).slice(0,3):candidates;let opts=options(w.kana,close);return opts.length>1?{...base,prompt:w.romaji,answer:w.kana,options:opts,active:false}:wordQ(w,'romaji',pool,kind);
+}
+
 function ruleQ(r,kind,variant=0){let v=r.questions?.[variant%(r.questions?.length??1)]??r;return {kind,id:r.id,type:'recall',phase:kind==='rule'?'Schrijfregel':'Grammatica',prompt:v.q,answer:v.a,aliases:v.aliases??[],active:true,help:r.text};}
 function ruleQuestion(s,r,kind,variant=0){if(kind==='rule'&&['sokuon','yoon'].includes(r.id)){let hira=r.requires.every(id=>status(s.progress.kana[id])>=3);let kata=r.requires.every(id=>{let k=BY_KANA[id];return status(s.progress.kana['k:'+ [...k.char].map(c=>String.fromCharCode(c.charCodeAt(0)+96)).join('')])>=3;});if(!hira&&kata)variant=1;else if(hira&&!kata)variant=0;}return ruleQ(r,kind,variant);}
 function lessonSession(s,l){
@@ -6201,8 +6548,15 @@ function lessonSession(s,l){
   return session('lesson',l.title,qs,{lesson:l.id,intro:selected,selected});
 }
 function session(mode,title,questions,extra={}){return {id:uid(),mode,title,questions,index:0,answers:[],started:Date.now(),introIndex:0,...extra};}
-function dueList(s,now=Date.now()){let out=[];for(let [kind,items] of [['kana',KANA],['word',availableWords(s)],['sentence',availableSentences(s)],['rule',RULES],['grammar',GRAMMAR]])for(let item of items){let p=s.progress[kind][item.id];if(p?.attempts&&p.due<=now)out.push({kind,item,p});}return out.sort((a,b)=>a.p.due-b.p.due);}
-function practice(s,mode){let count=s.settings.questions,qs=[];let title='Oefening';if(mode==='review'){title='Geplande herhalingen';qs=dueList(s).slice(0,count).map(({kind,item})=>kind==='kana'?kanaQ(item,'recall'):kind==='word'||kind==='sentence'?wordQ(item,'meaning',[],kind):ruleQuestion(s,item,kind));let randomized=shuffle(qs.filter(q=>q.kind==='kana')),ki=0;qs=qs.map(q=>q.kind==='kana'?randomized[ki++]:q);}else if(['weak','free','mixed'].includes(mode)){title=mode==='weak'?'Moeilijke tekens':mode==='mixed'?'Gemengde eindtraining':'Vrij oefenen';let pool=KANA.filter(k=>status(s.progress.kana[k.id])>=1);if(mode==='weak'){let weak=pool.filter(k=>s.progress.kana[k.id].wrong>0).sort((a,b)=>s.progress.kana[a.id].score-s.progress.kana[b.id].score);let other=new Set(weak.flatMap(k=>[...Object.keys(s.progress.kana[k.id].confused??{}),...confusionFor(k).map(c=>`${k.script}:${c}`)]));let related=pool.filter(k=>other.has(k.id)&&!weak.includes(k));pool=[...weightedKana(s,weak,count),...weightedKana(s,related,count)];}else if(mode==='mixed')pool=weightedKana(s,pool,count);else pool=shuffle(pool);let chosen=shuffle(pool.slice(0,count)),known=KANA.filter(k=>status(s.progress.kana[k.id])>=1),types=shuffle(chosen.map((_,i)=>i%3===0?(mode==='free'?'recognize':'reverse'):'recall'));qs=chosen.map((k,i)=>kanaQ(k,types[i],known,s));}else if(['word','sentence','listen','listenSentence','guided'].includes(mode)){let kind=['sentence','listenSentence'].includes(mode)?'sentence':'word';let pool=kind==='sentence'?availableSentences(s):mode==='guided'?WORDS.filter(w=>w.requires.every(id=>status(s.progress.kana[id])>=2)&&w.rules.every(id=>status(s.progress.rule[id])>=1)):availableWords(s);title={word:'Woordentraining',sentence:'Zinnentraining',listen:'Luistertraining woorden',listenSentence:'Luistertraining zinnen',guided:'Begeleide woorden'}[mode];let types=kind==='sentence'?['meaning','translate','build','meaningChoice','missingWord']:['meaning','translate','meaningChoice','romaji','reverse','build','missing','contrast'];let unseen=shuffle(pool.filter(w=>!s.progress[kind][w.id]?.attempts));let known=shuffle(pool.filter(w=>s.progress[kind][w.id]?.attempts)).sort((a,b)=>(s.progress[kind][a.id]?.score??0)-(s.progress[kind][b.id]?.score??0));if(['listen','listenSentence'].includes(mode)){qs=[...known,...unseen].slice(0,count).map(w=>wordQ(w,'listen',pool,kind));}else{let newItems=unseen.slice(0,Math.min(5,Math.max(1,Math.floor(count/3))));let others=known.slice(0,Math.max(0,count-newItems.length*3));qs=[...newItems.map(w=>wordQ(w,'meaningChoice',pool,kind)),...newItems.map(w=>wordQ(w,'meaning',pool,kind)),...others.map((w,i)=>wordQ(w,(s.progress[kind][w.id]?.semantic??0)<2?'meaning':types[i%types.length],pool,kind)),...newItems.map(w=>wordQ(w,'translate',pool,kind))].slice(0,count);if(qs.length)return session(mode,title,qs,{contentIntro:newItems.map(w=>w.id),contentKind:kind});}}return qs.length?session(mode,title,qs):null;}
+function dueList(s,now=Date.now()){let out=[];for(let [kind,items] of [['kana',KANA],['word',WORDS],['sentence',SENTENCES],['rule',RULES],['grammar',GRAMMAR]])for(let item of items){let p=s.progress[kind][item.id];if(p?.attempts&&p.due<=now&&(!p.guidedOnly||(kind==='word'&&availableWords(s).includes(item))))out.push({kind,item,p});}return out.sort((a,b)=>{let priority=x=>Math.min(30,(now-x.p.due)/MIN/60)+weakness(x.p,now)*2;return priority(b)-priority(a)||a.p.due-b.p.due;});}
+function nextReview(s,kind,item,p){if(kind==='kana')return kanaQ(item,'recall',KANA,s);if(kind==='word'||kind==='sentence'){let type=(p.semanticDays??[]).length<2?'meaning':!(p.productionDays??[]).length?'translate':(p.evidence%3===0?'translate':'meaning');return wordQ(item,type,kind==='word'?availableWords(s):availableSentences(s),kind);}return ruleQuestion(s,item,kind,p.attempts??0);}
+function practice(s,mode){let count=s.settings.questions,qs=[],title='Oefening';if(mode==='review'){title='Geplande herhalingen';qs=dueList(s).slice(0,count).map(({kind,item,p})=>nextReview(s,kind,item,p));}
+ else if(['weak','free','mixed'].includes(mode)){title=mode==='weak'?'Moeilijke tekens':mode==='mixed'?'Gemengde eindtraining':'Vrij oefenen';let pool=KANA.filter(k=>status(s.progress.kana[k.id])>=1),known=pool; if(mode==='weak'){let weak=pool.filter(k=>s.progress.kana[k.id].wrong>0).sort((a,b)=>kanaWeight(s,b)-kanaWeight(s,a));let other=new Set(weak.flatMap(k=>[...Object.keys(s.progress.kana[k.id].confused??{}),...confusionFor(k).map(c=>`${k.script}:${c}`)]));let related=pool.filter(k=>other.has(k.id)&&!weak.includes(k));let chosen=[...weak.slice(0,Math.max(1,Math.ceil(count*.65))),...related.slice(0,Math.max(0,count-Math.ceil(count*.65)))];if(!chosen.length)return null;let rounds=[];while(rounds.length<count){let r=kanaRound(chosen,rounds.slice(-chosen.length));rounds.push(...r);}qs=rounds.slice(0,count).map((k,i)=>kanaQ(k,i%3===0?'recognize':'recall',known,s));}else{let chosen=mode==='mixed'?weightedKana(s,pool,count):shuffle(pool).slice(0,count);qs=chosen.map((k,i)=>kanaQ(k,i%3===0?(mode==='free'?'recognize':'reverse'):'recall',known,s));}}
+ else if(mode==='weakContent'){title='Moeilijke woorden, zinnen en grammatica';let candidates=[];for(let [kind,items] of [['word',availableWords(s)],['sentence',availableSentences(s)],['rule',RULES],['grammar',GRAMMAR]])for(let item of items){let p=s.progress[kind][item.id];if(p?.wrong)candidates.push({kind,item,p});}qs=candidates.sort((a,b)=>weakness(b.p)-weakness(a.p)).slice(0,count).map(({kind,item,p})=>nextReview(s,kind,item,p));}
+ else if(['word','sentence','listen','listenSentence','guided'].includes(mode)){let kind=['sentence','listenSentence'].includes(mode)?'sentence':'word',pool=kind==='sentence'?availableSentences(s):mode==='guided'?WORDS.filter(w=>w.requires.every(id=>status(s.progress.kana[id])>=2)&&w.rules.every(id=>status(s.progress.rule[id])>=1)):availableWords(s);title={word:'Woordentraining',sentence:'Zinnentraining',listen:'Luistertraining woorden',listenSentence:'Luistertraining zinnen',guided:'Begeleide woorden'}[mode];let types=kind==='sentence'?['meaning','translate','build','meaningChoice','missingWord']:['meaning','translate','meaningChoice','romaji','reverse','build','missing','contrast'];let unseen=shuffle(pool.filter(w=>!s.progress[kind][w.id]?.attempts)).sort((a,b)=>a.difficulty-b.difficulty),known=pool.filter(w=>s.progress[kind][w.id]?.attempts).sort((a,b)=>weakness(s.progress[kind][b.id])-weakness(s.progress[kind][a.id]));let listening=['listen','listenSentence'].includes(mode);if(listening){let selected=known.slice(0,count);qs=selected.map(w=>wordQ(w,'listen',pool,kind));if(!qs.length&&unseen.length){let newItems=unseen.slice(0,Math.min(3,count));return session(mode,title,newItems.map(w=>wordQ(w,'listen',pool,kind)),{contentIntro:newItems.map(w=>w.id),contentKind:kind});}}
+ else{let newItems=unseen.slice(0,Math.min(s.settings.newChars,5,Math.max(1,Math.floor(count/4))));let others=known.slice(0,Math.max(0,count-newItems.length*3));qs=[...newItems.map(w=>wordQ(w,'meaningChoice',pool,kind)),...newItems.map(w=>wordQ(w,'meaning',pool,kind)),...others.map((w,i)=>{let p=s.progress[kind][w.id];return wordQ(w,(p.semanticDays??[]).length<2?'meaning':!(p.productionDays??[]).length?'translate':types[(p.attempts+i)%types.length],pool,kind);}),...newItems.map(w=>wordQ(w,'translate',pool,kind))].slice(0,count);if(qs.length)return session(mode,title,mode==='guided'?qs.map(q=>({...q,assisted:true})):qs,{contentIntro:newItems.map(w=>w.id),contentKind:kind});}}
+ return qs.length?session(mode,title,qs):null;}
+
 function confusionFor(k){return CONFUSIONS.filter(a=>a.includes(k.char)).flat().filter(c=>c!==k.char);}
 
 return {STATUS,availableRules,availableSentences,availableWords,checkAnswer,confusionFor,dueList,introduce,kanaQ,lessonAvailable,lessonSession,mastered,nextLesson,practice,record,ruleQ,ruleQuestion,session,status,wordQ};
@@ -6227,7 +6581,7 @@ const daily=(s,key=dayKey())=>{if(!s.quests[key]){let third=dueList(s).length?['
 function activity(s,key=dayKey()){return s.days[key]??={answers:0,correct:0,active:0,learn:0,review:0,word:0,sentence:0,seconds:0};}
 function weekly(s,key=weekKey()){let days=Object.entries(s.days).filter(([d])=>{let x=new Date(d+'T12:00:00');return weekKey(+x)===key;}).map(([,v])=>v);return [{id:`week:${key}:days`,name:'Leer op vijf dagen',target:5,progress:days.filter(d=>d.answers>0).length,xp:50,coins:35},{id:`week:${key}:correct`,name:'75 correcte antwoorden',target:75,progress:days.reduce((a,d)=>a+d.correct,0),xp:50,coins:35}];}
 function checkQuests(s){let d=activity(s);for(let q of daily(s))if(d[q.metric]>=q.target)reward(s,`quest:${q.id}`,q.xp,q.coins,q.name);let w=weekly(s);for(let q of w)if(q.progress>=q.target){if(reward(s,q.id,q.xp,q.coins,q.name))s.stats.weeks++;}}
-function submit(s,q,a,correct,now=Date.now()){let ss=s.session;if(!ss||ss.feedback||ss.index>=ss.questions.length)throw Error('Geen open vraag.');let result=record(s,q,correct,a,ss.id,now),d=activity(s,dayKey(now));daily(s,dayKey(now));d.answers++;s.stats[correct?'correct':'wrong']++;if(correct){d.correct++;if(q.active)d.active++;if(q.kind==='word')d.word++;if(q.kind==='sentence')d.sentence++;let p=result.p;let eligible=!['free','weak','guided','mixed'].includes(ss.mode);if(eligible&&ss.mode==='review'&&result.wasDue)reward(s,`review:${q.kind}:${q.id}:${dayKey(now)}`,CFG.xp.review,0,'Geplande herhaling',true);else if(eligible&&q.active)reward(s,`knowledge:${q.kind}:${q.id}`,CFG.xp[q.kind]??CFG.xp.grammar,0,'Nieuwe actieve kennis',true);if(q.kind==='kana'&&result.after>=4&&result.before<4){reward(s,`master:${q.id}`,CFG.xp.master,CFG.coins.master,'Teken goed beheerst',true);if(p.wrong)s.stats.improved++;}}else if(!q.retry){let clone={...q,retry:true,final:false};let at=Math.min(ss.index+3,ss.questions.length);if(q.kind==='kana'){clone={...kanaQ(BY_KANA[q.id],'recall'),phase:'Extra herhaling',retry:true,final:false};while(at<ss.questions.length&&ss.questions[at].id===q.id)at++;}ss.questions.splice(at,0,clone);}ss.answers.push({id:q.id,kind:q.kind,type:q.type,correct,answer:a,final:!!q.final,at:now});ss.feedback={correct,answer:q.answer,help:q.help};checkQuests(s);checkAchievements(s);return result;}
+function submit(s,q,a,correct,now=Date.now()){let ss=s.session;if(!ss||ss.feedback||ss.index>=ss.questions.length)throw Error('Geen open vraag.');let result=record(s,q,correct,a,ss.id,now),d=activity(s,dayKey(now));daily(s,dayKey(now));d.answers++;s.stats[correct?'correct':'wrong']++;if(correct){d.correct++;if(q.active)d.active++;if(q.kind==='word')d.word++;if(q.kind==='sentence')d.sentence++;let p=result.p;let eligible=!['free','weak','weakContent','guided','mixed'].includes(ss.mode);if(eligible&&ss.mode==='review'&&result.advanced)reward(s,`review:${q.kind}:${q.id}:${dayKey(now)}`,CFG.xp.review,0,'Geplande herhaling',true);else if(eligible&&q.active&&!q.assisted&&!q.retry&&ss.mode!=='review')reward(s,`knowledge:${q.kind}:${q.id}`,CFG.xp[q.kind]??CFG.xp.grammar,0,'Nieuwe actieve kennis',true);if(q.kind==='kana'&&result.advanced&&result.after>=4&&result.before<4){reward(s,`master:${q.id}`,CFG.xp.master,CFG.coins.master,'Teken goed beheerst',true);if(p.wrong)s.stats.improved++;}}else if(!q.retry){let clone={...q,retry:true,final:false};let at=Math.min(ss.index+3,ss.questions.length);if(q.kind==='kana'){clone={...kanaQ(BY_KANA[q.id],'recall'),phase:'Extra herhaling',retry:true,final:false};while(at<ss.questions.length&&ss.questions[at].id===q.id)at++;}ss.questions.splice(at,0,clone);}ss.answers.push({id:q.id,kind:q.kind,type:q.type,correct,answer:a,final:!!q.final,at:now});ss.feedback={correct,answer:q.answer,help:q.help};checkQuests(s);checkAchievements(s);return result;}
 function finish(s){let ss=s.session;if(!ss||ss.index<ss.questions.length)throw Error('Oefening nog niet voltooid.');let d=activity(s),n=ss.answers.length,correct=ss.answers.filter(a=>a.correct).length;d.learn++;if(ss.mode==='lesson'){let l=LESSONS.find(x=>x.id===ss.lesson),lp=s.lessons[l.id]??={parts:[],done:false};let finals=ss.answers.filter(a=>a.final);for(let id of ss.selected)if(finals.some(a=>a.id===id&&a.correct)&&!lp.parts.includes(id))lp.parts.push(id);if(lp.parts.length===l.tokens.length&&!lp.done){lp.done=true;s.stats.lessons++;reward(s,`lesson:${l.id}`,CFG.xp.lesson,CFG.coins.lesson,'Nieuwe les afgerond',true);}if(correct===n)s.stats.perfect++;if(lp.done&&LESSONS.filter(x=>x.world===l.world).every(x=>s.lessons[x.id]?.done))reward(s,`world:${l.world}`,25,25+l.world*10,'Leerwereld afgerond');}if(ss.mode==='review'&&correct>0){s.stats.reviews++;d.review++;reward(s,`review-session:${dayKey()}`,0,CFG.coins.review,'Herhalingssessie');}if(ss.mode==='mixed'&&LESSONS.every(l=>s.lessons[l.id]?.done)&&correct/n>=.9&&ss.answers.filter(a=>a.correct).length>=10)reward(s,'world:7',50,100,'Celestial Sanctuary checkpoint');checkQuests(s);checkAchievements(s);let summary={title:ss.title,correct,total:n,wrong:ss.answers.filter(a=>!a.correct),xp:s.xp-(ss.startXP??s.xp),coins:s.coins-(ss.startCoins??s.coins),at:Date.now(),mode:ss.mode,lessonDone:ss.lesson?!!s.lessons[ss.lesson]?.done:null,newLevel:account(s).level,oldLevel:levelInfo(ss.startXP??s.xp).level};s.history.unshift(summary);s.history=s.history.slice(0,200);s.session=null;return summary;}
 
 return {account,activity,buyEgg,buyItem,checkAchievements,convertPet,daily,equip,finish,hatch,metrics,petLevel,reward,submit,weekly};
@@ -6262,11 +6616,11 @@ function itemArt(i){let path={hair:'M35 90Q15 20 80 20q65 0 45 70L105 53 73 70 6
 return {avatarArt,bar,btn,card,date,emptyState,esc,head,itemArt,petArt,progress,rarity,stats};
 })();
 M['app']=(()=>{
-const {CFG,dayKey,weekKey,levelInfo,uid}=M['config'];
+const {CFG,dayKey,weekKey,levelInfo,uid,RELEASE}=M['config'];
 const {KANA,BY_KANA,LESSONS,RULES,GRAMMAR,WORLDS}=M['kana'];
 const {WORDS,SENTENCES,BY_WORD,BY_SENTENCE}=M['content'];
 const {ITEMS,BY_ITEM,PETS,BY_PET,ACHIEVEMENTS,LEVELS}=M['game-data'];
-const {fresh,load,save,backup,restore,KEY}=M['store'];
+const {fresh,load,save,backup,restore,KEY,RESET_BACKUP}=M['store'];
 const {status,STATUS,introduce,mastered,availableWords,availableSentences,availableRules,lessonAvailable,nextLesson,lessonSession,practice,session,kanaQ,wordQ,ruleQ,ruleQuestion,checkAnswer,dueList,confusionFor}=M['learning'];
 const {account,petLevel,reward,buyItem,equip,buyEgg,hatch,convertPet,metrics,checkAchievements,daily,activity,weekly,submit,finish}=M['game'];
 const {japaneseVoice,speak}=M['audio'];
@@ -6283,7 +6637,7 @@ const glyphs={home:'<path d="m3 10 9-7 9 7v10H5V10m4 10v-6h6v6"/>',map:'<path d=
 const icon=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[n]}</svg>`;
 function go(p,t=''){page=p;sub=t;detail='';summary=null;dialog=null;filters={cat:'all',rarity:'all',state:'all',sort:'recent',search:''};render();window.scrollTo(0,0);}
 function tabs(items){return `<div class="tabs">${items.map(([id,n])=>btn(n,'sub',action('sub',id),sub===id?'selected':'')).join('')}</div>`;}
-function render(){document.documentElement.dataset.theme=s.settings.theme;document.documentElement.dataset.motion=s.settings.animations?'on':'off';let a=account(s),ready=s.profile.onboarded&&!loadError,focus=page==='session'&&!!s.session&&!dialog,active=page==='profile'?'adventure':page,hideNav=focus||!ready||!!dialog;document.body.dataset.screen=focus?'session':!ready?'onboard':page;app.innerHTML=`${focus?'':`<header><div class="brand"><span class="logo" aria-hidden="true">✿</span><div>KanaQuest<small>日本語の旅 · V1.1</small></div></div><div class="header-right">${ready?`<button class="hud pill" data-action="nav" data-id="profile:levels" aria-label="Level ${a.level}, bekijk levelbeloningen">Lv. ${a.level}</button><button class="hud coin" data-action="nav" data-id="shop:shop" aria-label="${s.coins} Sakura Coins, naar winkel">✦ ${s.coins}</button><button class="hud gear" data-action="nav" data-id="profile:settings" aria-label="Instellingen">${icon('gear')}</button>`:''}</div></header>`}<main id="main-content">${dialog?renderDialog():loadError?recovery():!s.profile.onboarded?onboard():focus?sessionView():summary?summaryView():page==='home'?home():page==='learn'?learn():page==='practice'?practiceView():page==='adventure'||page==='shop'?adventure():profile()}</main>${hideNav?'':`<nav aria-label="Hoofdnavigatie">${navs.map(([id,ico,n])=>`<button data-action="nav" data-id="${id}" ${active===id?'aria-current="page"':''}>${icon(ico)}<span>${n}</span></button>`).join('')}</nav>`}`;let selected=app.querySelector('.tabs .selected');if(selected){let strip=selected.parentElement;strip.scrollLeft=Math.max(0,selected.offsetLeft-strip.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2);}if(focus&&!s.session?.feedback&&matchMedia('(pointer:fine)').matches)app.querySelector('#answer')?.focus({preventScroll:true});}
+function render(){document.documentElement.dataset.theme=s.settings.theme;document.documentElement.dataset.motion=s.settings.animations?'on':'off';let a=account(s),ready=s.profile.onboarded&&!loadError,focus=page==='session'&&!!s.session&&!dialog,active=page==='profile'?'adventure':page,hideNav=focus||!ready||!!dialog;document.body.dataset.screen=focus?'session':!ready?'onboard':page;app.innerHTML=`${focus?`<div class="muted" style="font-size:10px;text-align:right;padding:0 12px">V${RELEASE}</div>`:`<header><div class="brand"><span class="logo" aria-hidden="true">✿</span><div>KanaQuest<small>日本語の旅 · V${RELEASE}</small></div></div><div class="header-right">${ready?`<button class="hud pill" data-action="nav" data-id="profile:levels" aria-label="Level ${a.level}, bekijk levelbeloningen">Lv. ${a.level}</button><button class="hud coin" data-action="nav" data-id="shop:shop" aria-label="${s.coins} Sakura Coins, naar winkel">✦ ${s.coins}</button><button class="hud gear" data-action="nav" data-id="profile:settings" aria-label="Instellingen">${icon('gear')}</button>`:''}</div></header>`}<main id="main-content">${dialog?renderDialog():loadError?recovery():!s.profile.onboarded?onboard():focus?sessionView():summary?summaryView():page==='home'?home():page==='learn'?learn():page==='practice'?practiceView():page==='adventure'||page==='shop'?adventure():profile()}</main>${hideNav?'':`<nav aria-label="Hoofdnavigatie">${navs.map(([id,ico,n])=>`<button data-action="nav" data-id="${id}" ${active===id?'aria-current="page"':''}>${icon(ico)}<span>${n}</span></button>`).join('')}</nav>`}`;let selected=app.querySelector('.tabs .selected');if(selected){let strip=selected.parentElement;strip.scrollLeft=Math.max(0,selected.offsetLeft-strip.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2);}if(focus&&!s.session?.feedback&&matchMedia('(pointer:fine)').matches)app.querySelector('#answer')?.focus({preventScroll:true});}
 function recovery(){return head('Opslagherstel','Je voortgang kon niet worden geopend',loadError)+card('Bescherm je gegevens',`<p>De oorspronkelijke lokale opslag wordt niet overschreven zolang dit scherm zichtbaar is.</p>${btn('Originele opslag exporteren','rawexport','','wide')}${btn('Geldige back-up importeren','import','','wide')}<input type="file" id="importfile" accept=".json,application/json" hidden>${btn('Opnieuw beginnen','reset','','danger wide')}`);}
 function starterOptions(){return `<label>Basismodel<select name="body"><option value="A" ${s.avatar.body==='A'?'selected':''}>Model A</option><option value="B" ${s.avatar.body==='B'?'selected':''}>Model B</option></select></label>${['hair','face','top','bottom','shoes'].map(slot=>`<label>${({hair:'Kapsel',face:'Gezicht',top:'Shirt',bottom:'Broek',shoes:'Schoenen'})[slot]}<select name="equip-${slot}">${ITEMS.filter(i=>i.slot===slot&&i.level===1&&i.price===0).map(i=>`<option value="${i.id}" ${s.avatar.equipment[slot]===i.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select></label>`).join('')}`;}
 function onboard(){return head('Welkom','Jouw avontuur begint','Leer stap voor stap Japans. Je metgezel en wereld groeien met je mee.')+card('Maak je reiziger',`<div class="art-stage" style="background:radial-gradient(ellipse,${BY_ITEM[s.avatar.equipment.background]?.color??'#648777'}66,transparent 70%)">${avatarArt(s)}</div><form data-form="onboard">${text('Naam',s.profile.name)}<div class="field-row"><label>Huidskleur<select name="skin">${['#f0c7a6','#c58b65','#926044','#593d32'].map(x=>`<option value="${x}" ${s.avatar.skin===x?'selected':''}>${['Licht','Warm','Bruin','Donker'][['#f0c7a6','#c58b65','#926044','#593d32'].indexOf(x)]}</option>`).join('')}</select></label><label>Haarkleur<select name="hair">${['#302b36','#745340','#b18a57','#a6a6a6'].map((x,i)=>`<option value="${x}">${['Donker','Bruin','Blond','Zilver'][i]}</option>`).join('')}</select></label></div><details><summary>Meer uiterlijkopties</summary>${starterOptions()}</details><label>Begin met<select name="script"><option value="h">Hiragana (aanbevolen)</option><option value="k">Katakana</option></select></label><label>Dagelijks leerdoel<select name="goal">${[5,10,15,20,30].map(x=>`<option ${x===10?'selected':''}>${x}</option>`).join('')}</select></label><button class="primary wide" type="submit">Start mijn reis</button></form>`);}
@@ -6291,18 +6645,18 @@ function home(){let a=account(s),m=metrics(s),d=activity(s),next=nextLesson(s)??
 function questRows(list,d){return list.map(q=>`<div class="quest"><div class="split"><span>${esc(q.name)}</span><small>${Math.min(d[q.metric]??0,q.target)}/${q.target} · ${s.claims['quest:'+q.id]?'✓':`+${q.coins} ✦`}</small></div>${bar(d[q.metric]??0,q.target)}</div>`).join('');}
 function weeklyRows(){return `<details><summary>Weekopdrachten</summary>${weekly(s).map(q=>`<div class="quest"><div class="split"><span>${esc(q.name)}</span><small>${q.progress}/${q.target}</small></div>${bar(q.progress,q.target)}</div>`).join('')}</details>`;}
 function learn(){sub||='worlds';let top=head('Jouw leerreis','Avontuur','Kies een wereld en leer op je eigen tempo. Je RPG-level houdt je nooit tegen.')+tabs([['worlds','Werelden'],['h','Hiragana'],['k','Katakana'],['rules','Schrijfregels'],['grammar','Grammatica']]);if(sub==='rules'||sub==='grammar'){let kind=sub==='rules'?'rule':'grammar',items=kind==='rule'?RULES:GRAMMAR,allowed=availableRules(s);return top+items.map(r=>card(r.title,`<p>${esc(r.text)}</p>${progress(s.progress[kind][r.id])}<div class="row">${btn('Begeleide les','rule',`data-id="${r.id}" data-kind="${kind}" ${kind==='rule'&&!allowed.includes(r)?'disabled':''}`,'primary')}${kind==='rule'&&!allowed.includes(r)?'<small>Leer eerst de benodigde tekens.</small>':''}</div>`)).join('');}let worlds=sub==='worlds'?WORLDS.map((x,i)=>i+1):sub==='h'?[1,2,3,4]:[5,6];let recommended=nextLesson(s)??nextLesson(s,s.settings.script==='h'?'k':'h');return top+(recommended?`<div class="route-next"><div><span class="eyebrow">Volgende les</span><strong>${esc(recommended.title)}</strong></div>${btn('Start','lesson',action('lesson',recommended.id),'primary')}</div>`:'')+worlds.map(n=>{let ls=LESSONS.filter(l=>l.world===n);let done=ls.filter(l=>s.lessons[l.id]?.done).length;return card('',`<div class="world w${n}"><span class="eyebrow">Wereld ${n}</span><h2>${WORLDS[n-1]}</h2><small>${n===7?'Gemengde gevorderde training':`${done}/${ls.length} lessen · ${s.claims['world:'+n]?'beloning ontvangen':25+n*10+' ✦ mijlpaal'}`}</small>${n===7?'':bar(done,ls.length)}</div>${n===7?`<p>${s.claims['world:7']?'Checkpoint behaald ✓':'Voltooi alle lessen en behaal 90% in een gemengde training voor de eindbeloning.'}</p>${btn('Gemengd oefenen','practice',action('practice','mixed'),'wide')}`:ls.map(l=>`<div class="lessonrow ${s.lessons[l.id]?.done?'is-done':lessonAvailable(s,l)?'is-ready':'is-locked'}"><span class="path-node" aria-hidden="true">${s.lessons[l.id]?.done?'✓':lessonAvailable(s,l)?'›':'·'}</span><div><strong>${esc(l.title)}</strong><small lang="ja">${l.tokens.map(id=>BY_KANA[id].char).join(' ')}</small></div>${btn(s.lessons[l.id]?.done?'Herhaal':lessonAvailable(s,l)?'Start':'Gesloten','lesson',`data-id="${l.id}" ${lessonAvailable(s,l)?'':'disabled'}`,lessonAvailable(s,l)?'':'locked')}</div>`).join('')}`,'worldcard');}).join('');}
-function practiceView(){sub||='modes';let top=head('Verdieping','Oefenen','Herhalen, woorden lezen en je kennis toepassen.')+tabs([['modes','Training'],['library','Bibliotheek']]);if(sub==='library')return top+library();let words=availableWords(s),sent=availableSentences(s),due=dueList(s);let modes=[['review','Geplande herhalingen',`${due.length} beschikbaar`,due.length],['weak','Moeilijke tekens','Persoonlijke zwakke punten',KANA.filter(k=>s.progress.kana[k.id]?.wrong>0).length],['word','Woordentraining',`${words.length}/${WORDS.length} vrijgespeeld`,words.length],['sentence','Zinnentraining',`${sent.length}/${SENTENCES.length} vrijgespeeld`,sent.length],['listen','Luistertraining woorden',japaneseVoice()&&s.settings.sound?'Japanse stem beschikbaar':'Geen Japanse stem · leesalternatief',words.length],['listenSentence','Luistertraining zinnen',japaneseVoice()&&s.settings.sound?'Japanse stem beschikbaar':'Geen Japanse stem · leesalternatief',sent.length],['guided','Begeleide woorden','Tekens in ontwikkeling; geen zelfstandige kennisbeloning',1],['free','Vrij oefenen','Zonder herhaalde XP-beloningen',KANA.filter(k=>s.progress.kana[k.id]?.introduced).length]];return top+`<div class="modegrid">${modes.map(([id,n,d,available])=>card(n,`<p>${esc(d)}</p>${btn(available?'Start':'Nog niet beschikbaar','practice',`data-id="${id}" ${available?'':'disabled'}`,'wide '+(id==='review'?'primary':''))}`)).join('')}</div>`+card('Zelfstandige zinnen vrijspelen',`<p>Een zin wordt pas beschikbaar wanneer alle benodigde tekens, woorden, schrijfregels en grammatica goed beheerst zijn.</p>${btn('Bekijk grammatica','nav',action('nav','learn:grammar'))}`);}
-function library(){let cat=filters.cat==='all'?'h':filters.cat;let search=filters.search.toLowerCase();if(detail){let [kind,id]=detail.split('|'),k=kind==='kana'?BY_KANA[id]:kind==='word'?BY_WORD[id]:kind==='sentence'?BY_SENTENCE[id]:kind==='rule'?RULES.find(x=>x.id===id):GRAMMAR.find(x=>x.id===id);if(!k){detail='';return library()}let p=s.progress[kind][id];return btn('← Bibliotheek','backdetail')+card('',`<div class="bigkana" lang="ja">${esc(k.char??k.kana??k.title)}</div><h2>${esc(k.romaji??k.title??'')}</h2><p>${esc(k.nl??k.pronunciation??k.text??'')}</p>${k.hint?`<p>${esc(k.hint)}</p>`:''}${k.note?`<p>${esc(k.note)}</p>`:''}${k.explanation?`<p>${esc(k.explanation)}</p>`:''}${k.category?`<small>${esc(k.category)} · ${esc(k.pos)} · niveau ${k.difficulty}</small>`:''}${k.requires?`<small>Vereiste tekens: ${k.requires.map(id=>BY_KANA[id]?.char??'').join(' ')}</small>`:''}${progress(p)}<small>Beheersingsscore: ${p?.score??0}/100</small>${bar(p?.score??0)}${stats([[p?.correct??0,'Correct'],[p?.wrong??0,'Fout'],[p?.active??0,'Actief correct']])}<p>Volgende herhaling: ${date(p?.due)}</p>${p?.types?`<details><summary>Resultaten per oefentype</summary>${Object.entries(p.types).map(([k,v])=>`<div class="line">${esc(k)}: ${v.correct} goed / ${v.wrong} fout</div>`).join('')}</details>`:''}${kind==='kana'?`<p>Vergelijk: ${esc(confusionFor(k).join(' · ')||'—')}</p>${p?.confused&&Object.keys(p.confused).length?`<p>Jouw verwarringen: ${Object.entries(p.confused).map(([id,n])=>`${esc(BY_KANA[id]?.char??id)} (${n}×)`).join(' · ')}</p>`:''}<p>Voorbeelden: ${WORDS.filter(w=>w.requires.includes(id)).slice(0,5).map(w=>`${esc(w.kana)} (${esc(w.nl)})`).join(' · ')}</p>`:''}<div class="row">${btn('Luister','audio',`data-text="${esc(k.char??k.kana??'')}"`)}${kind==='kana'?btn('Direct oefenen','one',`data-id="${esc(id)}"`,'primary'):''}</div>`);}
+function practiceView(){sub||='modes';let top=head('Verdieping','Oefenen','Herhalen, woorden lezen en je kennis toepassen.')+tabs([['modes','Training'],['library','Bibliotheek']]);if(sub==='library')return top+library();let words=availableWords(s),sent=availableSentences(s),due=dueList(s);let modes=[['review','Geplande herhalingen',`${due.length} beschikbaar`,due.length],['weak','Moeilijke tekens','Persoonlijke zwakke punten',KANA.filter(k=>s.progress.kana[k.id]?.wrong>0).length],['weakContent','Moeilijke woorden & grammatica','Herhaal eerdere fouten in woorden, zinnen en regels',[...words.map(w=>s.progress.word[w.id]),...sent.map(w=>s.progress.sentence[w.id]),...Object.values(s.progress.rule),...Object.values(s.progress.grammar)].filter(p=>p?.wrong).length],['word','Woordentraining',`${words.length}/${WORDS.length} vrijgespeeld`,words.length],['sentence','Zinnentraining',`${sent.length}/${SENTENCES.length} vrijgespeeld`,sent.length],['listen','Luistertraining woorden',japaneseVoice()&&s.settings.sound?'Japanse stem beschikbaar':'Geen Japanse stem · leesalternatief',words.length],['listenSentence','Luistertraining zinnen',japaneseVoice()&&s.settings.sound?'Japanse stem beschikbaar':'Geen Japanse stem · leesalternatief',sent.length],['guided','Begeleide woorden','Tekens in ontwikkeling; geen zelfstandige kennisbeloning',WORDS.filter(w=>w.requires.every(id=>status(s.progress.kana[id])>=2)&&w.rules.every(id=>status(s.progress.rule[id])>=1)).length],['free','Vrij oefenen','Zonder herhaalde XP-beloningen',KANA.filter(k=>s.progress.kana[k.id]?.introduced).length]];return top+card('Jouw leergeheugen',`<p>Goed beheerst vereist actieve herinnering op verschillende dagen. Een fout plant een nieuwe poging over 10 minuten.</p>${stats([[due.length,'Nu herhalen'],[Object.values(s.progress.kana).filter(p=>status(p)>=4).length,'Beheerst'],[Object.values(s.progress.kana).filter(p=>p.wrong>0&&status(p)<4).length,'Extra aandacht']])}<p class="muted">Herhalingen gaan vóór nieuwe kennis.</p>`)+`<div class="modegrid">${modes.map(([id,n,d,available])=>card(n,`<p>${esc(d)}</p>${btn(available?'Start':'Nog niet beschikbaar','practice',`data-id="${id}" ${available?'':'disabled'}`,'wide '+(id==='review'?'primary':''))}`)).join('')}</div>`+card('Zelfstandige zinnen vrijspelen',`<p>Een zin wordt pas beschikbaar wanneer alle benodigde tekens, woorden, schrijfregels en grammatica goed beheerst zijn.</p>${btn('Bekijk grammatica','nav',action('nav','learn:grammar'))}`);}
+function library(){let cat=filters.cat==='all'?'h':filters.cat;let search=filters.search.toLowerCase();if(detail){let [kind,id]=detail.split('|'),k=kind==='kana'?BY_KANA[id]:kind==='word'?BY_WORD[id]:kind==='sentence'?BY_SENTENCE[id]:kind==='rule'?RULES.find(x=>x.id===id):GRAMMAR.find(x=>x.id===id);if(!k){detail='';return library()}let p=s.progress[kind][id];return btn('← Bibliotheek','backdetail')+card('',`<div class="bigkana" lang="ja">${esc(k.char??k.kana??k.title)}</div><h2>${esc(k.romaji??k.title??'')}</h2><p>${esc(k.nl??k.pronunciation??k.text??'')}</p>${k.hint?`<p>${esc(k.hint)}</p>`:''}${k.note?`<p>${esc(k.note)}</p>`:''}${k.explanation?`<p>${esc(k.explanation)}</p>`:''}${k.category?`<small>${esc(k.category)} · ${esc(k.pos)} · niveau ${k.difficulty}</small>`:''}${k.requires?`<small>Vereiste tekens: ${k.requires.map(id=>BY_KANA[id]?.char??'').join(' ')}</small>`:''}${progress(p)}<small>Beheersingsscore: ${p?.score??0}/100</small>${bar(p?.score??0)}${stats([[p?.correct??0,'Correct'],[p?.wrong??0,'Fout'],[p?.active??0,'Actief correct']])}<p>Volgende herhaling: ${date(p?.due)}</p><p class="muted">Gespreide actieve herinneringen: ${p?.evidence??0} · ${p?.recallDays?.length??0} verschillende dagen</p>${kind==='word'||kind==='sentence'?`<p class="muted">Betekenis: ${p?.semanticDays?.length??0}/2 dagen · productie: ${p?.productionDays?.length??0}/1 dag</p>`:''}${p?.types?`<details><summary>Resultaten per oefentype</summary>${Object.entries(p.types).map(([k,v])=>`<div class="line">${esc(k)}: ${v.correct} goed / ${v.wrong} fout</div>`).join('')}</details>`:''}${kind==='kana'?`<p>Vergelijk: ${esc(confusionFor(k).join(' · ')||'—')}</p>${p?.confused&&Object.keys(p.confused).length?`<p>Jouw verwarringen: ${Object.entries(p.confused).map(([id,n])=>`${esc(BY_KANA[id]?.char??id)} (${n}×)`).join(' · ')}</p>`:''}<p>Voorbeelden: ${WORDS.filter(w=>w.requires.includes(id)).slice(0,5).map(w=>`${esc(w.kana)} (${esc(w.nl)})`).join(' · ')}</p>`:''}<div class="row">${btn('Luister','audio',`data-text="${esc(k.char??k.kana??'')}"`)}${kind==='kana'?btn('Direct oefenen','one',`data-id="${esc(id)}"`,'primary'):''}</div>`);}
 let items=[['h','Hiragana'],['k','Katakana'],['words','Woorden'],['sentences','Zinnen'],['rules','Schrijfregels'],['grammar','Grammatica']];let top=`<div class="tabs">${items.map(([id,n])=>btn(n,'libcat',action('libcat',id),cat===id?'selected':'')).join('')}</div><label class="search">Zoeken<input id="search" value="${esc(filters.search)}" placeholder="Kana, romaji of betekenis"></label>`;if(cat==='h'||cat==='k'){let ks=KANA.filter(k=>k.script===cat&&(!search||[k.char,k.romaji].some(x=>x.includes(search))));return top+['base','voiced','small','yoon','special','foreign'].map(type=>{let pool=ks.filter(k=>k.kind===type);return pool.length?card({base:'Basistekens',voiced:'Dakuten & handakuten',small:'Kleine tekens',yoon:'Yōon',special:'Bijzonder',foreign:'Leenwoordcombinaties'}[type],`<div class="kana-grid">${pool.map(k=>`<button class="kana-cell s${status(s.progress.kana[k.id])}" data-action="detail" data-id="kana|${esc(k.id)}"><strong lang="ja">${k.char}</strong>${s.settings.romaji?`<small>${k.romaji}</small>`:''}</button>`).join('')}</div>`):''}).join('');}let kind={words:'word',sentences:'sentence',rules:'rule',grammar:'grammar'}[cat];let data={words:WORDS,sentences:SENTENCES,rules:RULES,grammar:GRAMMAR}[cat];let available=new Set((kind==='word'?availableWords(s):kind==='sentence'?availableSentences(s):data).map(x=>x.id));return top+`<p class="muted">${data.length} vermeldingen · ${available.size} beschikbaar</p>`+data.filter(k=>!search||[k.kana,k.romaji,k.nl,k.title,k.category].some(x=>String(x??'').toLowerCase().includes(search))).map(k=>`<button class="library-row" data-action="detail" data-id="${kind}|${k.id}"><span><strong lang="ja">${esc(k.kana??k.title)}</strong><small>${esc(k.nl??k.text)}${s.settings.romaji&&k.romaji?' · '+esc(k.romaji):''}</small></span><span>${available.has(k.id)?'›':'🔒'}</span></button>`).join('');}
 function adventure(){let shopping=page==='shop';sub||=shopping?'shop':'avatar';let top=shopping?head('Sakura-markt','Winkel','Verzamel cosmetische items met verdiende Sakura Coins.')+`<div class="market-balance"><span>Jouw saldo</span><strong>✦ ${s.coins}</strong></div>`+tabs([['shop','Items'],['eggs','Eieren']])+ (sub==='eggs'?btn('Bekijk mijn eieren','nav',action('nav','adventure:eggs'),'wide'):''):head('Jouw verzameling','Held','Jouw uiterlijk, metgezellen en verdiende beloningen.')+tabs([['avatar','Avatar'],['pets','Metgezellen'],['eggs','Eieren'],['inventory','Inventaris'],['collection','Collectie']])+`<div class="hero-links">${btn('Statistieken','nav',action('nav','profile:stats'))}${btn('Beloningen','nav',action('nav','profile:achievements'))}${btn('Levels','nav',action('nav','profile:levels'))}</div>`;if(sub==='avatar'){return top+card('Jouw reiziger',`<div class="art-stage" style="background:radial-gradient(ellipse,${BY_ITEM[s.avatar.equipment.background]?.color??'#648777'}66,transparent 70%)">${avatarArt(s)}</div><form data-form="avatar"><div class="field-row"><label>Huidskleur<input type="color" name="skin" value="${esc(s.avatar.skin)}"></label><label>Haarkleur<input type="color" name="hair" value="${esc(s.avatar.hairColor)}"></label></div><label>Basismodel<select name="body"><option value="A" ${s.avatar.body==='A'?'selected':''}>Model A</option><option value="B" ${s.avatar.body==='B'?'selected':''}>Model B</option></select></label><button type="submit">Uiterlijk opslaan</button></form><div class="row">${btn('Kleding aanpassen','sub',action('sub','inventory'),'primary')}${btn('Naar de winkel','nav',action('nav','shop:shop'))}</div>`)+card('Uitgerust',Object.entries(s.avatar.equipment).filter(([k,id])=>id).map(([k,id])=>`<div class="line"><span>${esc(BY_ITEM[id]?.name??id)}</span><small>${esc(k)}</small></div>`).join(''));}if(sub==='pets'){return top+(account(s).level<2?card('Nog gesloten','<p>Bereik level 2 om je eerste ei te kunnen kopen.</p>'):'')+(!s.pets.length?card('Nog geen metgezel',`<p>Koop een ei en verdien educatieve XP om het uit te broeden.</p>${btn('Bekijk eieren','nav',action('nav','shop:eggs'),'primary')}`):s.pets.map(p=>{let sp=BY_PET[p.species],l=petLevel(p),active=s.activePet===p.id;return card(p.name,`<div class="petrow"><div class="pet-stage">${petArt(p.species,p.accessory)}</div><div>${rarity(sp.rarity)}<p>${esc(sp.name)} · ${esc(sp.personality)}</p><p>Level ${l.level} · ${Math.floor(l.xp)}/${l.need} XP</p>${bar(l.xp,l.need)}<small>Vriendschap ${Math.floor(p.friendship)}%</small>${bar(p.friendship)}</div></div><p class="muted">Verkregen: ${esc(p.source)}</p><form data-form="petname" data-id="${p.id}"><div class="field-row"><input name="name" aria-label="Naam metgezel" value="${esc(p.name)}" maxlength="30"><button type="submit">Naam wijzigen</button></div></form><div class="row">${btn(active?'Actief':'Selecteer','petactive',`data-id="${p.id}" ${active?'disabled':''}`,'primary')}${btn('Aaien','petcare',action('petcare',p.id))}${active?btn('Accessoires','sub',action('sub','inventory')):''}${s.pets.filter(x=>x.species===p.species).length>1&&p.source.endsWith('ei')?btn('Omzetten','convert',action('convert',p.id)):''}</div>`)}).join(''));}if(sub==='eggs'){return top+(shopping?'':card('Jouw eieren',s.eggs.length?s.eggs.map(e=>{let c=CFG.eggs.find(x=>x.id===e.type);return `<div class="eggrow"><div class="egg-art ${e.type}"></div><div><strong>${c.name}</strong><p>${e.progress}/${c.need} educatieve XP</p>${bar(e.progress,c.need)}<div class="row">${btn(e.progress>=c.need?'Uitbroeden':s.activeEgg===e.id?'Actief':'Activeren',e.progress>=c.need?'hatch':'eggactive',`data-id="${e.id}" ${s.activeEgg===e.id&&e.progress<c.need?'disabled':''}`,'primary')}</div></div></div>`}).join(''):emptyState('Je hebt nog geen eieren.'))+btn('Naar de eierwinkel','nav',action('nav','shop:eggs'),'wide'))+(shopping?CFG.eggs.map(e=>card(e.name,`<div class="eggrow"><div class="egg-art ${e.id}"></div><div><p>Level ${e.level} · ✦ ${e.price}</p><p>${e.need} educatieve XP om uit te broeden.</p></div></div><details><summary>Kansen en mogelijke soorten</summary>${e.rates.map((r,i)=>r?`<p>${rarity(CFG.rarities[i])} ${r}% · ${PETS.filter(x=>x.r===i).map(x=>`${esc(x.name)} (${(r/PETS.filter(y=>y.r===i).length).toFixed(2)}%)`).join(', ')}</p>`:'').join('')}</details>${btn(account(s).level<e.level?'Vergrendeld':s.coins<e.price?'Onvoldoende coins':`Koop · ${e.price} ✦`,'buyegg',`data-id="${e.id}" ${account(s).level<e.level||s.coins<e.price?'disabled':''}`,'primary wide')}`)).join(''):'');}let pool=ITEMS.filter(i=>sub!=='inventory'||s.inventory.includes(i.id));let cats=[...new Set(ITEMS.map(i=>i.slot))],labels={hair:'Haar',head:'Hoofddeksels',top:'Bovenkleding',bottom:'Broeken',shoes:'Schoenen',back:'Rug',aura:'Aura',face:'Gezicht',pet:'Petaccessoires',background:'Achtergronden'};let select=(key,opts)=>`<select data-filter="${key}" aria-label="${key}">${opts.map(([id,n])=>`<option value="${id}" ${filters[key]===id?'selected':''}>${esc(n)}</option>`).join('')}</select>`;pool=pool.filter(i=>(filters.cat==='all'||i.slot===filters.cat)&&(filters.rarity==='all'||i.rarity===filters.rarity)&&(filters.state==='all'||(filters.state==='owned'?s.inventory.includes(i.id):filters.state==='missing'?!s.inventory.includes(i.id):Object.values(s.avatar.equipment).includes(i.id)||s.pets.some(p=>p.accessory===i.id))));if(filters.sort==='az')pool.sort((a,b)=>a.name.localeCompare(b.name));else if(sub==='inventory')pool.sort((a,b)=>s.inventory.indexOf(b.id)-s.inventory.indexOf(a.id));return top+(sub==='inventory'?card('Overige bezittingen',`<div class="row">${btn(`${s.pets.length} metgezellen`,'sub',action('sub','pets'))}${btn(`${s.eggs.length} eieren`,'sub',action('sub','eggs'))}</div>`):'')+`<div class="filtergrid">${select('cat',[['all','Alle categorieën'],...cats.map(x=>[x,labels[x]])])}${select('rarity',[['all','Alle zeldzaamheden'],...CFG.rarities.map(x=>[x,x])])}${select('state',[['all','Alle statussen'],['owned','In bezit'],['missing','Niet in bezit'],['equipped','Uitgerust']])}${select('sort',[['recent','Recent / standaard'],['az','Alfabetisch']])}</div><div class="itemgrid">${pool.map(i=>{let owned=s.inventory.includes(i.id),equipped=Object.values(s.avatar.equipment).includes(i.id)||s.pets.find(p=>p.id===s.activePet)?.accessory===i.id;return card('',`${itemArt(i)}${rarity(i.rarity)}<h3>${esc(i.name)}</h3><small>${esc(i.description)}</small><p>Level ${i.level} · ${i.price?`${i.price} ✦`:esc(i.method==='Winkel'?'Gratis':i.method)}${i.petLevel?' · Pet Lv. '+i.petLevel:''}</p>${owned?btn(equipped?(['aura','head','back','pet'].includes(i.slot)?'Uittrekken':'Uitgerust'):'Uitrusten','equip',`data-id="${i.id}" ${equipped&&!['aura','head','back','pet'].includes(i.slot)?'disabled':''}`,'wide'):sub==='shop'?btn(account(s).level<i.level?'Vergrendeld':!i.price?'Niet te koop':s.coins<i.price?'Onvoldoende coins':'Kopen','buyitem',`data-id="${i.id}" ${account(s).level<i.level||s.coins<i.price||!i.price?'disabled':''}`,'wide primary'):'<small>Nog niet verkregen</small>'}`,'itemcard')}).join('')}</div>${!pool.length?emptyState('Geen items met deze filters.'):''}${sub==='collection'?card('Metgezellencatalogus',`<div class="itemgrid">${PETS.map(p=>`<div class="catalogpet">${petArt(p.id)}<strong>${p.name}</strong>${rarity(p.rarity)}<small>${s.pets.some(x=>x.species===p.id)?'In bezit':'Niet verkregen'}</small></div>`).join('')}</div>`):''}`;}
-function profile(){sub||='stats';let m=metrics(s),a=account(s),top=head('Jouw held','Profiel & voortgang','Kennis en avontuur zijn twee verschillende vormen van vooruitgang.')+`<div class="row profile-back">${btn('← Naar held','nav',action('nav','adventure:avatar'))}</div>`+tabs([['stats','Statistieken'],['achievements','Achievements'],['levels','Levelbeloningen'],['settings','Instellingen'],['ledger','Historie']]);if(sub==='stats'){let total=s.stats.correct+s.stats.wrong;return top+stats([[m.hira+'/46','Hiragana basis'],[m.kata+'/46','Katakana basis'],[m.words,'Woorden']])+stats([[m.sentences,'Zinnen'],[total?Math.round(s.stats.correct/total*100)+'%':'—','Nauwkeurigheid'],[Math.round(s.stats.minutes),'Minuten']])+card('Beheersing',`<p>Hiragana ${m.hira}/46</p>${bar(m.hira,46)}<p>Katakana ${m.kata}/46</p>${bar(m.kata,46)}<p>${m.master}/${KANA.length} tekens en combinaties beheerst</p>${bar(m.master,KANA.length)}`)+card('Dagelijkse activiteit',Object.entries(s.days).sort().reverse().slice(0,14).map(([d,v])=>`<div class="line"><span>${d}</span><strong>${v.correct} goed · ${Math.floor(v.seconds/60)} min</strong></div>`).join('')||emptyState('Nog geen activiteit.'))+card('Moeilijkste tekens',KANA.filter(k=>s.progress.kana[k.id]?.wrong).sort((a,b)=>s.progress.kana[b.id].wrong-s.progress.kana[a.id].wrong).slice(0,10).map(k=>`<div class="line"><strong lang="ja">${k.char}</strong><span>${k.romaji} · ${s.progress.kana[k.id].wrong} fout</span></div>`).join('')||emptyState('Nog geen moeilijke tekens.'))+card('Leerhistorie',s.history.map(h=>`<div class="line"><span>${esc(h.title)}<small>${date(h.at)}</small></span><strong>${h.correct}/${h.total}</strong></div>`).join('')||emptyState('Nog geen sessies.'));}if(sub==='achievements')return top+stats([[s.achievements.length+'/'+ACHIEVEMENTS.length,'Behaald']])+ACHIEVEMENTS.map(x=>card(x.name,`<p>${esc(x.description)} · +${x.xp} XP · +${x.coins} ✦</p>${bar(m[x.metric]??0,x.target)}<small>${Math.min(m[x.metric]??0,x.target)}/${x.target} · ${s.achievements.includes(x.id)?'Behaald ✓':'In ontwikkeling'}</small>`)).join('');if(sub==='levels')return top+card('Jouw level',`<h2>${a.level}</h2>${bar(a.xp,a.need)}<p>${a.xp}/${a.need} XP tot het volgende level.</p>`)+LEVELS.map(l=>card(`Level ${l.level}`,`<p>${l.level<=a.level?'Bereikt ✓':'Nog niet bereikt'} · ${l.bonus} Sakura Coins</p>${l.items.map(id=>`<small>${esc(BY_ITEM[id].name)} · ${BY_ITEM[id].price?'winkel':'automatisch'}</small>`).join('<br>')}${l.eggs.map(id=>`<p>${CFG.eggs.find(x=>x.id===id).name} beschikbaar</p>`).join('')}`)).join('');if(sub==='ledger')return top+card('Transactiehistorie',s.ledger.slice().reverse().map(x=>`<div class="line"><span>${esc(x.reason)}<small>${date(x.at)}</small></span><strong>${x.xp?`+${x.xp} XP `:''}${x.coins?`${x.coins>0?'+':''}${x.coins} ✦`:''}</strong></div>`).join(''));let opt=(key,label,values)=>`<label>${label}<select name="${key}">${values.map(([v,n])=>`<option value="${v}" ${String(s.settings[key])===String(v)?'selected':''}>${n}</option>`).join('')}</select></label>`;return top+card('Leerinstellingen',`<form data-form="settings">${opt('goal','Dagelijks leerdoel',[5,10,15,20,30].map(x=>[x,x+' min']))}${opt('duration','Gewenste lesduur',[5,7,10].map(x=>[x,x+' min']))}${opt('newChars','Nieuwe tekens per les',[2,3,4,5,6].map(x=>[x,x]))}${opt('questions','Vragen per vrije oefening',[10,15,20,30].map(x=>[x,x]))}${opt('script','Voorkeursroute',[['h','Hiragana'],['k','Katakana']])}${opt('theme','Weergave',[['dark','Donker'],['light','Licht']])}${['sound','animations','romaji','beginner','slow'].map((k,i)=>`<label class="check"><input type="checkbox" name="${k}" ${s.settings[k]?'checked':''}>${['Geluid','Animaties','Romaji in bibliotheek','Spaties als leesondersteuning','Trage Japanse uitspraak'][i]}</label>`).join('')}<button class="primary wide" type="submit">Instellingen opslaan</button></form><p class="muted">${japaneseVoice()?'Japanse stem beschikbaar.':'Geen Japanse stem gevonden. Leesalternatief blijft beschikbaar.'}</p>`)+card('Back-up & herstel',`<p>Je gegevens blijven op dit apparaat. Exporteer regelmatig een back-up.</p>${btn('Back-up exporteren','export','', 'wide')}${btn('Back-up importeren','import','','wide')}<input type="file" id="importfile" accept=".json,application/json" hidden>${loadError?btn('Originele opslag exporteren','rawexport','','wide'):''}${btn('Alle voortgang resetten','reset','','danger wide')}`)+card('KanaQuest V1.1','<p>Offline-first · lokale opslag · geen betaalde functies.</p>');}
+function profile(){sub||='stats';let m=metrics(s),a=account(s),top=head('Jouw held','Profiel & voortgang','Kennis en avontuur zijn twee verschillende vormen van vooruitgang.')+`<div class="row profile-back">${btn('← Naar held','nav',action('nav','adventure:avatar'))}</div>`+tabs([['stats','Statistieken'],['achievements','Achievements'],['levels','Levelbeloningen'],['settings','Instellingen'],['ledger','Historie']]);if(sub==='stats'){let total=s.stats.correct+s.stats.wrong;return top+stats([[m.hira+'/46','Hiragana basis'],[m.kata+'/46','Katakana basis'],[m.words,'Woorden']])+stats([[m.sentences,'Zinnen'],[total?Math.round(s.stats.correct/total*100)+'%':'—','Nauwkeurigheid'],[Math.round(s.stats.minutes),'Minuten']])+card('Beheersing',`<p>Hiragana ${m.hira}/46</p>${bar(m.hira,46)}<p>Katakana ${m.kata}/46</p>${bar(m.kata,46)}<p>${m.master}/${KANA.length} tekens en combinaties beheerst</p>${bar(m.master,KANA.length)}`)+card('Dagelijkse activiteit',Object.entries(s.days).sort().reverse().slice(0,14).map(([d,v])=>`<div class="line"><span>${d}</span><strong>${v.correct} goed · ${Math.floor(v.seconds/60)} min</strong></div>`).join('')||emptyState('Nog geen activiteit.'))+card('Moeilijkste tekens',KANA.filter(k=>s.progress.kana[k.id]?.wrong).sort((a,b)=>s.progress.kana[b.id].wrong-s.progress.kana[a.id].wrong).slice(0,10).map(k=>`<div class="line"><strong lang="ja">${k.char}</strong><span>${k.romaji} · ${s.progress.kana[k.id].wrong} fout</span></div>`).join('')||emptyState('Nog geen moeilijke tekens.'))+card('Leerhistorie',s.history.map(h=>`<div class="line"><span>${esc(h.title)}<small>${date(h.at)}</small></span><strong>${h.correct}/${h.total}</strong></div>`).join('')||emptyState('Nog geen sessies.'));}if(sub==='achievements')return top+stats([[s.achievements.length+'/'+ACHIEVEMENTS.length,'Behaald']])+ACHIEVEMENTS.map(x=>card(x.name,`<p>${esc(x.description)} · +${x.xp} XP · +${x.coins} ✦</p>${bar(m[x.metric]??0,x.target)}<small>${Math.min(m[x.metric]??0,x.target)}/${x.target} · ${s.achievements.includes(x.id)?'Behaald ✓':'In ontwikkeling'}</small>`)).join('');if(sub==='levels')return top+card('Jouw level',`<h2>${a.level}</h2>${bar(a.xp,a.need)}<p>${a.xp}/${a.need} XP tot het volgende level.</p>`)+LEVELS.map(l=>card(`Level ${l.level}`,`<p>${l.level<=a.level?'Bereikt ✓':'Nog niet bereikt'} · ${l.bonus} Sakura Coins</p>${l.items.map(id=>`<small>${esc(BY_ITEM[id].name)} · ${BY_ITEM[id].price?'winkel':'automatisch'}</small>`).join('<br>')}${l.eggs.map(id=>`<p>${CFG.eggs.find(x=>x.id===id).name} beschikbaar</p>`).join('')}`)).join('');if(sub==='ledger')return top+card('Transactiehistorie',s.ledger.slice().reverse().map(x=>`<div class="line"><span>${esc(x.reason)}<small>${date(x.at)}</small></span><strong>${x.xp?`+${x.xp} XP `:''}${x.coins?`${x.coins>0?'+':''}${x.coins} ✦`:''}</strong></div>`).join(''));let opt=(key,label,values)=>`<label>${label}<select name="${key}">${values.map(([v,n])=>`<option value="${v}" ${String(s.settings[key])===String(v)?'selected':''}>${n}</option>`).join('')}</select></label>`;return top+card('Leerinstellingen',`<form data-form="settings">${opt('goal','Dagelijks leerdoel',[5,10,15,20,30].map(x=>[x,x+' min']))}${opt('duration','Gewenste lesduur',[5,7,10].map(x=>[x,x+' min']))}${opt('newChars','Nieuwe tekens per les',[2,3,4,5,6].map(x=>[x,x]))}${opt('questions','Vragen per vrije oefening',[10,15,20,30].map(x=>[x,x]))}${opt('script','Voorkeursroute',[['h','Hiragana'],['k','Katakana']])}${opt('theme','Weergave',[['dark','Donker'],['light','Licht']])}${['sound','animations','romaji','beginner','slow'].map((k,i)=>`<label class="check"><input type="checkbox" name="${k}" ${s.settings[k]?'checked':''}>${['Geluid','Animaties','Romaji in bibliotheek','Spaties als leesondersteuning','Trage Japanse uitspraak'][i]}</label>`).join('')}<button class="primary wide" type="submit">Instellingen opslaan</button></form><p class="muted">${japaneseVoice()?'Japanse stem beschikbaar.':'Geen Japanse stem gevonden. Leesalternatief blijft beschikbaar.'}</p>`)+card('Back-up & herstel',`<p>Je gegevens blijven op dit apparaat. Exporteer regelmatig een back-up.</p><p class="muted">V${RELEASE}: bij iedere nieuwe versie start het leren opnieuw. Items, XP, Sakura Coins, beloningen en instellingen blijven behouden.</p>${localStorage.getItem(RESET_BACKUP)?btn('Back-up van vóór V'+RELEASE,'preupdate','','wide'):''}${btn('Back-up exporteren','export','', 'wide')}${btn('Back-up importeren','import','','wide')}<input type="file" id="importfile" accept=".json,application/json" hidden>${loadError?btn('Originele opslag exporteren','rawexport','','wide'):''}${btn('Alle voortgang resetten','reset','','danger wide')}`)+card('KanaQuest V1.2','<p>Offline-first · lokale opslag · geen betaalde functies.</p>');}
 function start(ss){if(!ss){toast('Er is nog geen geschikte oefening beschikbaar.');return;}if(s.session){dialog={type:'replace',session:ss};render();return;}ss.startXP=s.xp;ss.startCoins=s.coins;s.session=ss;page='session';tiles=[];persist();render();window.scrollTo(0,0);}
-function sessionView(){let ss=s.session;if(!ss){page='home';return home()}let intro=ss.intro??[],ix=ss.introIndex??0;if(ix<intro.length){let k=BY_KANA[intro[ix]];return head('Introductie',ss.title,`${ix+1} van ${intro.length} nieuwe tekens`)+card('',`<div class="bigkana" lang="ja">${k.char}</div><h2 class="center">${k.romaji}</h2><p class="center">${esc(k.pronunciation)}</p>${k.hint?`<p>${esc(k.hint)}</p>`:''}${WORDS.filter(w=>w.requires.includes(k.id)).slice(0,2).map(w=>`<p class="muted">${esc(w.kana)} · ${esc(w.romaji)} · ${esc(w.nl)}</p>`).join('')}${btn('Beluister uitspraak','audio',`data-text="${esc(k.kind==='special'?(k.romaji==='sokuon'?(k.script==='h'?'きって':'キット'):'コーヒー'):k.char)}"`,'wide')}${btn(ix+1===intro.length?'Start vragen':'Volgende teken','intro','','primary wide')}`)+btn('Later verder','pause');}let cintro=ss.contentIntro??[];if(ix<cintro.length){let w=ss.contentKind==='sentence'?BY_SENTENCE[cintro[ix]]:BY_WORD[cintro[ix]];return head('Nieuwe kennis',ss.title,`${ix+1} van ${cintro.length} voorbeelden`)+card('',`<div class="bigkana content-kana" lang="ja">${esc(w.kana)}</div><h2 class="center">${esc(w.nl)}</h2><p class="center">${esc(w.romaji)}</p>${w.explanation?`<p>${esc(w.explanation)}</p>`:''}${w.note?`<p>${esc(w.note)}</p>`:''}${btn('Beluister uitspraak','audio',`data-text="${esc(w.kana)}"`,'wide')}${btn(ix+1===cintro.length?'Start vragen':'Volgende voorbeeld','contentintro','','primary wide')}`)+btn('Later verder','pause');}if(ss.ruleIntro&&!ss.ruleSeen){return head('Begeleide les',ss.title)+card('',`<p>${esc(ss.ruleIntro.text)}</p>${ss.ruleIntro.example?`<div class="bigkana">${esc(ss.ruleIntro.example)}</div>`:''}${btn('Start oefening','ruleintro','','primary wide')}`)+btn('Later verder','pause');}let q=ss.questions[ss.index];if(!q){return head('Klaar','Goed gewerkt!')+btn('Bekijk resultaat','next','','primary wide');}let prompt=s.settings.beginner?q.prompt:q.prompt.replace(/(?<=[ぁ-ヺー])\s+(?=[ぁ-ヺー])/g,'');let feedback=ss.feedback;let instruction=q.listen?'Luister en geef de Nederlandse betekenis.':q.tiles?'Tik de tekens of woorden in de juiste volgorde.':q.type==='translate'?'Schrijf in romaji.':q.type==='meaning'||q.type==='meaningChoice'?'Wat betekent dit in het Nederlands?':['reverse','contrast'].includes(q.type)?'Kies de juiste Japanse schrijfwijze.':q.kind==='kana'?(BY_KANA[q.id]?.kind==='special'?'Hoe heet deze schrijfregel?':'Wat is de uitspraak?'):q.type==='romaji'?'Schrijf de uitspraak in romaji.':q.type==='missingWord'?'Kies het ontbrekende woord.':q.type==='missing'?'Kies het ontbrekende teken.':'Geef het antwoord.';return `<div class="sessiontop">${btn('← Pauze','pause')}<small>${ss.index+1}/${ss.questions.length}</small></div>${bar(ss.index,ss.questions.length)}${head(q.phase,ss.title,instruction)}${card('',`<div class="question ${/[ぁ-ヺ]/.test(prompt)?'japanese':''}" lang="${/[ぁ-ヺ]/.test(prompt)?'ja':'nl'}">${esc(prompt)}</div>${q.listen?btn('Speel uitspraak','audio',`data-text="${esc(q.audio)}"`,'wide'):''}${q.listen&&(!japaneseVoice()||!s.settings.sound||ss.audioFailed)?`<p class="center">Leesalternatief: <strong lang="ja">${esc(q.audio)}</strong></p>`:''}${feedback?`<div class="feedback ${feedback.correct?'good':'bad'}"><strong>${feedback.correct?'Goed gedaan!':'Nog niet helemaal.'}</strong><p>Antwoord: ${esc(feedback.answer)}</p><p>${esc(feedback.help??'')}</p>${btn('Verder','next','','primary wide')}</div>`:q.options?`<div class="options">${q.options.map(x=>btn(x,'answer',`data-value="${esc(x)}"`)).join('')}</div>`:q.tiles?`<div class="tileanswer">${tiles.map(i=>btn(q.tiles[i],'tileback',`data-index="${i}"`)).join('')||'<span class="muted">Jouw antwoord</span>'}</div><div class="options">${q.tiles.map((x,i)=>btn(x,'tile',`data-index="${i}" ${tiles.includes(i)?'disabled':''}`)).join('')}</div>${btn('Controleer','tilecheck','','primary wide')}`:`<form data-form="answer"><input id="answer" name="answer" aria-label="Jouw antwoord" placeholder="Typ je antwoord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="primary wide" type="submit">Controleer</button></form>`}`,'questioncard')}`;}
-function answer(a){let ss=s.session,q=ss.questions[ss.index];submit(s,q,a,checkAnswer(q,a));tiles=[];persist();render();let f=app.querySelector('.feedback');if(f&&f.getBoundingClientRect().bottom>innerHeight-12)f.scrollIntoView({block:'end',behavior:'auto'});}
+function sessionView(){let ss=s.session;if(!ss){page='home';return home()}let intro=ss.intro??[],ix=ss.introIndex??0;if(ix<intro.length){let k=BY_KANA[intro[ix]];return head('Introductie',ss.title,`${ix+1} van ${intro.length} nieuwe tekens`)+card('',`<div class="bigkana" lang="ja">${k.char}</div><h2 class="center">${k.romaji}</h2><p class="center">${esc(k.pronunciation)}</p>${k.hint?`<p>${esc(k.hint)}</p>`:''}${WORDS.filter(w=>w.requires.includes(k.id)).slice(0,2).map(w=>`<p class="muted">${esc(w.kana)} · ${esc(w.romaji)} · ${esc(w.nl)}</p>`).join('')}${btn('Beluister uitspraak','audio',`data-text="${esc(k.kind==='special'?(k.romaji==='sokuon'?(k.script==='h'?'きって':'キット'):'コーヒー'):k.char)}"`,'wide')}${btn(ix+1===intro.length?'Start vragen':'Volgende teken','intro','','primary wide')}`)+btn('Later verder','pause');}let cintro=ss.contentIntro??[];if(ix<cintro.length){let w=ss.contentKind==='sentence'?BY_SENTENCE[cintro[ix]]:BY_WORD[cintro[ix]];return head('Nieuwe kennis',ss.title,`${ix+1} van ${cintro.length} voorbeelden`)+card('',`<div class="bigkana content-kana" lang="ja">${esc(w.kana)}</div><h2 class="center">${esc(w.nl)}</h2><p class="center">${esc(w.romaji)}</p>${w.explanation?`<p>${esc(w.explanation)}</p>`:''}${w.note?`<p>${esc(w.note)}</p>`:''}${btn('Beluister uitspraak','audio',`data-text="${esc(w.kana)}"`,'wide')}${btn(ix+1===cintro.length?'Start vragen':'Volgende voorbeeld','contentintro','','primary wide')}`)+btn('Later verder','pause');}if(ss.ruleIntro&&!ss.ruleSeen){return head('Begeleide les',ss.title)+card('',`<p>${esc(ss.ruleIntro.text)}</p>${ss.ruleIntro.example?`<div class="bigkana">${esc(ss.ruleIntro.example)}</div>`:''}${btn('Start oefening','ruleintro','','primary wide')}`)+btn('Later verder','pause');}let q=ss.questions[ss.index];if(!q){return head('Klaar','Goed gewerkt!')+btn('Bekijk resultaat','next','','primary wide');}let prompt=s.settings.beginner?q.prompt:q.prompt.replace(/(?<=[ぁ-ヺー])\s+(?=[ぁ-ヺー])/g,'');let feedback=ss.feedback;let instruction=q.listen?(!japaneseVoice()||!s.settings.sound||ss.audioFailed?'Lees het alternatief en geef de betekenis.':'Luister en geef de Nederlandse betekenis.'):q.tiles?'Tik de tekens of woorden in de juiste volgorde.':q.type==='translate'?'Schrijf in romaji.':q.type==='meaning'||q.type==='meaningChoice'?'Wat betekent dit in het Nederlands?':['reverse','contrast'].includes(q.type)?'Kies de juiste Japanse schrijfwijze.':q.kind==='kana'?(BY_KANA[q.id]?.kind==='special'?'Hoe heet deze schrijfregel?':'Wat is de uitspraak?'):q.type==='romaji'?'Schrijf de uitspraak in romaji.':q.type==='missingWord'?'Kies het ontbrekende woord.':q.type==='missing'?'Kies het ontbrekende teken.':'Geef het antwoord.';return `<div class="sessiontop">${btn('← Pauze','pause')}<small>V${RELEASE} · ${ss.index+1}/${ss.questions.length}</small></div>${bar(ss.index,ss.questions.length)}${head(q.phase,ss.title,instruction)}${card('',`<div class="question ${/[ぁ-ヺ]/.test(prompt)?'japanese':''}" lang="${/[ぁ-ヺ]/.test(prompt)?'ja':'nl'}">${esc(prompt)}</div>${q.listen?`<div class="row">${btn('Speel uitspraak','audio',`data-text="${esc(q.audio)}"`,'wide')}${btn('Langzaam','audio',`data-text="${esc(q.audio)}" data-slow="1"`,'wide')}</div>`:''}${q.listen&&(!japaneseVoice()||!s.settings.sound||ss.audioFailed)?`<p class="center">Leesalternatief: <strong lang="ja">${esc(q.audio)}</strong></p>`:''}${feedback?`<div class="feedback ${feedback.correct?'good':'bad'}"><strong>${feedback.correct?'Goed gedaan!':'Nog niet helemaal.'}</strong><p>Antwoord: ${esc(feedback.answer)}</p><p>${esc(feedback.help??'')}</p>${btn('Verder','next','','primary wide')}</div>`:q.options?`<div class="options">${q.options.map(x=>btn(x,'answer',`data-value="${esc(x)}"`)).join('')}</div>`:q.tiles?`<div class="tileanswer">${tiles.map(i=>btn(q.tiles[i],'tileback',`data-index="${i}"`)).join('')||'<span class="muted">Jouw antwoord</span>'}</div><div class="options">${q.tiles.map((x,i)=>btn(x,'tile',`data-index="${i}" ${tiles.includes(i)?'disabled':''}`)).join('')}</div>${btn('Controleer','tilecheck','','primary wide')}`:`<form data-form="answer"><input id="answer" name="answer" aria-label="Jouw antwoord" placeholder="Typ je antwoord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="primary wide" type="submit">Controleer</button></form>`}`,'questioncard')}`;}
+function answer(a){let ss=s.session,q=ss.questions[ss.index];if(q.listen&&japaneseVoice()&&s.settings.sound&&!ss.audioFailed&&!ss.audioPlayed){toast('Speel eerst de Japanse uitspraak af.');return;}let effective=q.listen&&(!japaneseVoice()||!s.settings.sound||ss.audioFailed)?{...q,type:'meaning',listen:false}:q;submit(s,effective,a,checkAnswer(effective,a));tiles=[];persist();render();let f=app.querySelector('.feedback');if(f&&f.getBoundingClientRect().bottom>innerHeight-12)f.scrollIntoView({block:'end',behavior:'auto'});}
 function summaryView(){return head('Sessie voltooid',summary.title, 'Je voortgang is opgeslagen.')+card('Resultaat',`<div class="result">${Math.round(summary.correct/summary.total*100)}%</div>${stats([[summary.correct,'Correct'],[summary.total-summary.correct,'Fout'],['+'+summary.xp,'XP']])}<p>✦ ${summary.coins>=0?'+':''}${summary.coins} Sakura Coins</p>${summary.lessonDone===false?'<p>Je hebt een deel van de les afgerond. Herhaal de resterende tekens om de volgende les vrij te spelen.</p>':''}${summary.newLevel>summary.oldLevel?`<p>Nieuw level: ${summary.newLevel}! Bekijk de levelbeloningen in je profiel.</p>`:''}${summary.wrong.length?`<details open><summary>Dit kun je nog oefenen</summary>${summary.wrong.map(x=>`<div class="line"><span>${esc(BY_KANA[x.id]?.char??BY_WORD[x.id]?.kana??BY_SENTENCE[x.id]?.kana??x.id)}</span><small>${esc(x.answer)}</small></div>`).join('')}</details>`:''}${btn('Terug naar Home','nav',action('nav','home'),'primary wide')}`);}
-function renderDialog(){let d=dialog;if(d.type==='reveal'){let p=s.pets.find(p=>p.id===d.id);return head('Een nieuw avontuur','Je ei is uitgekomen!')+card(p.name,`<div class="reveal">${petArt(p.species)}</div>${rarity(BY_PET[p.species].rarity)}<p>${esc(BY_PET[p.species].personality)}</p>${btn('Welkom, metgezel','dismiss','','primary wide')}`);}return head('Bevestigen',d.type==='reset'?'Alle gegevens wissen?':d.type==='replace'?'Oefening vervangen?':d.type==='import'?'Back-up herstellen?':'Dubbele metgezel omzetten?')+card('',`<p>${d.type==='reset'?'Dit verwijdert je volledige voortgang, items en huisdieren.':d.type==='replace'?'Je onafgemaakte sessie wordt vervangen. Eerdere antwoorden blijven bewaard.':d.type==='import'?'De huidige lokale voortgang wordt vervangen door de gekozen back-up.':'Je ontvangt minder Sakura Coins dan de aankoopprijs van het ei.'}</p><div class="row">${btn('Annuleren','dismiss')}${btn('Bevestig','confirm','','primary')}</div>`);}
+function renderDialog(){let d=dialog;if(d.type==='reveal'){let p=s.pets.find(p=>p.id===d.id);return head('Een nieuw avontuur','Je ei is uitgekomen!')+card(p.name,`<div class="reveal">${petArt(p.species)}</div>${rarity(BY_PET[p.species].rarity)}<p>${esc(BY_PET[p.species].personality)}</p>${btn('Welkom, metgezel','dismiss','','primary wide')}`);}return head('Bevestigen',d.type==='reset'?'Alle gegevens wissen?':d.type==='replace'?'Oefening vervangen?':d.type==='import'?'Back-up herstellen?':'Dubbele metgezel omzetten?')+card('',`<p>${d.type==='reset'?'Dit verwijdert je volledige voortgang, items en huisdieren.':d.type==='replace'?'Je onafgemaakte sessie wordt vervangen. Eerdere antwoorden blijven bewaard.':d.type==='import'?'De huidige lokale voortgang wordt vervangen door de gekozen back-up, inclusief de daarin opgeslagen leergegevens.':'Je ontvangt minder Sakura Coins dan de aankoopprijs van het ei.'}</p><div class="row">${btn('Annuleren','dismiss')}${btn('Bevestig','confirm','','primary')}</div>`);}
 function download(data,name){let url=URL.createObjectURL(new Blob([data],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-app.addEventListener('click',ev=>{let b=ev.target.closest('[data-action]');if(!b||b.disabled)return;let a=b.dataset.action,id=b.dataset.id;try{switch(a){case'nav':{let [p,t]=id.split(':');go(p,t);break}case'sub':sub=id;detail='';filters={cat:'all',rarity:'all',state:'all',sort:'recent',search:''};render();window.scrollTo(0,0);break;case'libcat':filters.cat=id;filters.search='';detail='';render();break;case'detail':detail=id;render();break;case'backdetail':detail='';render();break;case'lesson':{let l=LESSONS.find(x=>x.id===id);if(lessonAvailable(s,l))start(lessonSession(s,l));break}case'practice':start(practice(s,['listen','listenSentence'].includes(id)&&(!japaneseVoice()||!s.settings.sound)?(id==='listen'?'word':'sentence'):id));break;case'one':{let k=BY_KANA[id];start(session('free','Direct oefenen',[kanaQ(k,'recognize'),kanaQ(k,'recall'),kanaQ(k,'reverse')]));break}case'rule':{let kind=b.dataset.kind,r=(kind==='rule'?RULES:GRAMMAR).find(x=>x.id===id);start(session('rule',r.title,[ruleQuestion(s,r,kind,0),ruleQuestion(s,r,kind,1),ruleQuestion(s,r,kind,0)],{ruleIntro:r}));break}case'resume':page='session';render();window.scrollTo(0,0);break;case'pause':go('home');break;case'intro':introduce(s,'kana',s.session.intro[s.session.introIndex]);s.session.introIndex++;persist();render();break;case'contentintro':introduce(s,s.session.contentKind,s.session.contentIntro[s.session.introIndex]);s.session.introIndex++;persist();render();break;case'ruleintro':s.session.ruleSeen=true;persist();render();break;case'answer':answer(b.dataset.value);break;case'tile':tiles.push(+b.dataset.index);render();break;case'tileback':tiles=tiles.filter(x=>x!==+b.dataset.index);render();break;case'tilecheck':if(tiles.length)answer(tiles.map(i=>s.session.questions[s.session.index].tiles[i]).join(''));break;case'next':delete s.session.feedback;delete s.session.audioFailed;s.session.index++;if(s.session.index>=s.session.questions.length){summary=finish(s);page='home';}persist();render();break;case'audio':{let fail=()=>{toast('Japanse audio is nu niet beschikbaar. Gebruik het leesalternatief.');if(s.session&&page==='session'){s.session.audioFailed=true;persist();render();}};if(!speak(b.dataset.text,s.settings,false,fail))fail();break}case'buyitem':buyItem(s,id);toast('Item toegevoegd aan inventaris.');break;case'equip':equip(s,id);toast('Uitrusting aangepast.');break;case'buyegg':buyEgg(s,id);toast('Ei gekocht!');break;case'eggactive':if(s.eggs.some(e=>e.id===id))s.activeEgg=id;break;case'hatch':{let p=hatch(s,id);dialog={type:'reveal',id:p.id};break}case'petactive':if(s.pets.some(p=>p.id===id))s.activePet=id;break;case'petcare':{let p=s.pets.find(x=>x.id===id);if(p){p.friendship=Math.min(100,p.friendship+1);toast(`${p.name} is blij!`);}break}case'convert':dialog={type:'convert',id};break;case'export':download(backup(s),`kanaquest-${dayKey()}.json`);break;case'rawexport':download(localStorage.getItem(KEY)??'', 'kanaquest-origineel.json');break;case'import':document.querySelector('#importfile').click();return;case'reset':dialog={type:'reset'};break;case'dismiss':if(dialog?.type==='reveal')s.lastReveal=null;dialog=null;break;case'confirm':{let d=dialog;dialog=null;if(d.type==='reset'){s=fresh();loadError='';go('home');}else if(d.type==='replace'){s.session=null;start(d.session);}else if(d.type==='import'){s=d.state;loadError='';go('home');}else if(d.type==='convert')convertPet(s,d.id);break}default:return;}if(!loadError)persist();render();}catch(e){toast(e.message);}});
+app.addEventListener('click',ev=>{let b=ev.target.closest('[data-action]');if(!b||b.disabled)return;let a=b.dataset.action,id=b.dataset.id;try{switch(a){case'nav':{let [p,t]=id.split(':');go(p,t);break}case'sub':sub=id;detail='';filters={cat:'all',rarity:'all',state:'all',sort:'recent',search:''};render();window.scrollTo(0,0);break;case'libcat':filters.cat=id;filters.search='';detail='';render();break;case'detail':detail=id;render();break;case'backdetail':detail='';render();break;case'lesson':{let l=LESSONS.find(x=>x.id===id);if(lessonAvailable(s,l))start(lessonSession(s,l));break}case'practice':start(practice(s,id));break;case'one':{let k=BY_KANA[id];start(session('free','Direct oefenen',[kanaQ(k,'recognize'),kanaQ(k,'recall'),kanaQ(k,'reverse')]));break}case'rule':{let kind=b.dataset.kind,r=(kind==='rule'?RULES:GRAMMAR).find(x=>x.id===id);if(!r||kind==='rule'&&!availableRules(s).includes(r))break;let n=Math.max(3,r.questions?.length??1);start(session('rule',r.title,Array.from({length:n},(_,i)=>ruleQuestion(s,r,kind,i)),{ruleIntro:r}));break}case'resume':page='session';render();window.scrollTo(0,0);break;case'pause':go('home');break;case'intro':introduce(s,'kana',s.session.intro[s.session.introIndex]);s.session.introIndex++;persist();render();break;case'contentintro':introduce(s,s.session.contentKind,s.session.contentIntro[s.session.introIndex]);s.session.introIndex++;persist();render();break;case'ruleintro':s.session.ruleSeen=true;persist();render();break;case'answer':answer(b.dataset.value);break;case'tile':tiles.push(+b.dataset.index);render();break;case'tileback':tiles=tiles.filter(x=>x!==+b.dataset.index);render();break;case'tilecheck':if(tiles.length)answer(tiles.map(i=>s.session.questions[s.session.index].tiles[i]).join(''));break;case'next':delete s.session.feedback;delete s.session.audioFailed;delete s.session.audioPlayed;s.session.index++;if(s.session.index>=s.session.questions.length){summary=finish(s);page='home';}persist();render();break;case'audio':{let fail=()=>{toast('Japanse audio is nu niet beschikbaar. Gebruik het leesalternatief.');if(s.session&&page==='session'){s.session.audioFailed=true;persist();render();}};if(!speak(b.dataset.text,s.settings,b.dataset.slow==='1',fail))fail();else if(s.session&&page==='session'&&s.session.questions[s.session.index]?.listen){s.session.audioPlayed=true;}break}case'buyitem':buyItem(s,id);toast('Item toegevoegd aan inventaris.');break;case'equip':equip(s,id);toast('Uitrusting aangepast.');break;case'buyegg':buyEgg(s,id);toast('Ei gekocht!');break;case'eggactive':if(s.eggs.some(e=>e.id===id))s.activeEgg=id;break;case'hatch':{let p=hatch(s,id);dialog={type:'reveal',id:p.id};break}case'petactive':if(s.pets.some(p=>p.id===id))s.activePet=id;break;case'petcare':{let p=s.pets.find(x=>x.id===id);if(p){p.friendship=Math.min(100,p.friendship+1);toast(`${p.name} is blij!`);}break}case'convert':dialog={type:'convert',id};break;case'export':download(backup(s),`kanaquest-${dayKey()}.json`);break;case'rawexport':download(localStorage.getItem(KEY)??'', 'kanaquest-origineel.json');break;case'preupdate':download(localStorage.getItem(RESET_BACKUP)??'',`kanaquest-voor-v${RELEASE}.json`);break;case'import':document.querySelector('#importfile').click();return;case'reset':dialog={type:'reset'};break;case'dismiss':if(dialog?.type==='reveal')s.lastReveal=null;dialog=null;break;case'confirm':{let d=dialog;dialog=null;if(d.type==='reset'){s=fresh();loadError='';go('home');}else if(d.type==='replace'){s.session=null;start(d.session);}else if(d.type==='import'){s=d.state;loadError='';go('home');}else if(d.type==='convert')convertPet(s,d.id);break}default:return;}if(!loadError)persist();render();}catch(e){toast(e.message);}});
 app.addEventListener('submit',ev=>{let f=ev.target.closest('form[data-form]');if(!f)return;ev.preventDefault();let data=new FormData(f);try{switch(f.dataset.form){case'answer':answer(data.get('answer'));return;case'onboard':s.profile.name=String(data.get('Naam')).trim()||'Reiziger';s.profile.onboarded=true;s.avatar.skin=data.get('skin');s.avatar.hairColor=data.get('hair');s.avatar.body=data.get('body')||'A';for(let slot of ['hair','face','top','bottom','shoes'])if(s.inventory.includes(data.get('equip-'+slot)))s.avatar.equipment[slot]=data.get('equip-'+slot);s.settings.script=data.get('script');s.settings.goal=+data.get('goal');window.scrollTo(0,0);break;case'avatar':s.avatar.skin=data.get('skin');s.avatar.hairColor=data.get('hair');s.avatar.body=data.get('body')||'A';break;case'petname':{let p=s.pets.find(x=>x.id===f.dataset.id);if(p)p.name=String(data.get('name')).trim()||BY_PET[p.species].name;break}case'settings':for(let k of ['goal','duration','newChars','questions'])s.settings[k]=+data.get(k);for(let k of ['script','theme'])s.settings[k]=data.get(k);for(let k of ['sound','animations','romaji','beginner','slow'])s.settings[k]=data.has(k);break;}persist();render();if(f.dataset.form==='onboard')window.scrollTo(0,0);toast('Opgeslagen.');}catch(e){toast(e.message)}});
 app.addEventListener('change',async ev=>{let el=ev.target;let onboardForm=el.closest?.('form[data-form=onboard]');if(onboardForm){let d=new FormData(onboardForm);let preview={...s,avatar:{...s.avatar,equipment:{...s.avatar.equipment},skin:d.get('skin'),hairColor:d.get('hair'),body:d.get('body')}};for(let slot of ['hair','face','top','bottom','shoes'])if(s.inventory.includes(d.get('equip-'+slot)))preview.avatar.equipment[slot]=d.get('equip-'+slot);let stage=app.querySelector('.art-stage');if(stage)stage.innerHTML=avatarArt(preview);}if(el.dataset.filter){filters[el.dataset.filter]=el.value;render();}if(el.id==='importfile'&&el.files[0]){try{dialog={type:'import',state:restore(await el.files[0].text())};render();}catch(e){toast('Import mislukt: '+e.message);}}});app.addEventListener('input',ev=>{if(ev.target.id==='search'){let value=ev.target.value,pos=ev.target.selectionStart;filters.search=value;render();let x=document.querySelector('#search');x.focus();x.setSelectionRange(pos,pos);}});
 setInterval(()=>{let now=Date.now(),seconds=Math.min(10,(now-lastTick)/1000);lastTick=now;if(page==='session'&&s.session&&!document.hidden){let d=activity(s);d.seconds+=seconds;s.stats.minutes+=seconds/60;persist();}},10000);
